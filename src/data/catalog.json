@@ -3,9 +3,9 @@
     {
       "slug": "plates",
       "name": "Plates",
-      "group": "Porcelain Hotelware",
+      "group": "Ceramic Hotelware",
       "tagline": "The quiet foundation of every table.",
-      "intro": "From charger to tea plate, our plates are pressed from high-alumina porcelain with a reinforced rim, so the edge that takes the most knocks in a busy kitchen is also the strongest part of the piece.",
+      "intro": "From charger to tea plate, our plates are pressed from high-alumina ceramic with a reinforced rim, so the edge that takes the most knocks in a busy kitchen is also the strongest part of the piece.",
       "series": [
         { "name": "Coupe Series", "note": "Rimless, modern, plating-first.", "items": [
           { "code": "DH-101", "name": "Coupe Dinner Plate", "size": "Ø 27 cm", "r": { "type": "coupe", "glaze": "#F4F1EA" } },
@@ -29,7 +29,7 @@
     {
       "slug": "platters",
       "name": "Platters",
-      "group": "Porcelain Hotelware",
+      "group": "Ceramic Hotelware",
       "tagline": "Made for sharing, built for buffets.",
       "intro": "Oval, rectangular and round platters in sizes that work on a buffet line, a banquet table or a family dinner. Each one stacks flat and cleans easily.",
       "series": [
@@ -52,7 +52,7 @@
     {
       "slug": "bowls",
       "name": "Bowls",
-      "group": "Porcelain Hotelware",
+      "group": "Ceramic Hotelware",
       "tagline": "Every size, from dip to dal.",
       "intro": "Individual bowls for every course. Straight walls and stable feet mean they nest neatly on a shelf and sit firmly on a tray.",
       "series": [
@@ -72,7 +72,7 @@
     {
       "slug": "serving-bowls",
       "name": "Serving Bowls",
-      "group": "Porcelain Hotelware",
+      "group": "Ceramic Hotelware",
       "tagline": "The centre of the table.",
       "intro": "Generous serving bowls for curries, salads and pasta, with a wide lip that is easy to hold and a weight that feels reassuring.",
       "series": [
@@ -89,7 +89,7 @@
     {
       "slug": "cups-saucers",
       "name": "Cups & Saucers",
-      "group": "Porcelain Hotelware",
+      "group": "Ceramic Hotelware",
       "tagline": "From espresso to chai.",
       "intro": "Cups, mugs and saucers sized for every kind of hot drink, with handles shaped for a comfortable grip and saucers that fit across the range.",
       "series": [
@@ -110,7 +110,7 @@
     {
       "slug": "accessories",
       "name": "Accessories",
-      "group": "Porcelain Hotelware",
+      "group": "Ceramic Hotelware",
       "tagline": "The small pieces that finish a table.",
       "intro": "Condiment sets, butter dishes, spoon rests and table accessories, all made to match the rest of the range.",
       "series": [
@@ -128,7 +128,7 @@
       "slug": "self-design",
       "name": "Self Design",
       "group": "Decorative Range",
-      "tagline": "Texture pressed into the porcelain itself.",
+      "tagline": "Texture pressed into the ceramic itself.",
       "intro": "Embossed patterns formed in the mould, so the decoration is part of the plate rather than printed on top. White on white, subtle in daylight and dramatic under warm light.",
       "series": [
         { "name": "Embossed Collection", "note": "", "items": [

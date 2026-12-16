@@ -5,7 +5,7 @@ export const site = {
   name: 'Dishhouse',
   domain: 'dishhouse.in',
   description:
-    'Dishhouse supplies porcelain and stoneware crockery — plates, bowls, platters, cups and custom logo tableware — for hotels, restaurants and homes in India.',
+    'Dishhouse supplies ceramic and stoneware crockery — plates, bowls, platters, cups and custom logo tableware — for hotels, restaurants and homes in India.',
   contact: {
     person: 'Gourav Kumar',
     phone: '+91 85950 46606',
@@ -44,9 +44,9 @@ export const siteUrl = 'https://dishhouse.in';
 
 // Search-focused names used for page titles, H1s and descriptions.
 const seoNames = {
-  plates: 'Porcelain Dinner Plates',
-  platters: 'Porcelain Serving Platters',
-  bowls: 'Porcelain Bowls',
+  plates: 'Ceramic Dinner Plates',
+  platters: 'Ceramic Serving Platters',
+  bowls: 'Ceramic Bowls',
   'serving-bowls': 'Serving Bowls & Casseroles',
   'cups-saucers': 'Tea Cups, Saucers & Mugs',
   accessories: 'Crockery Accessories',
@@ -67,10 +67,10 @@ export const seoFor = (cat) => {
 };
 
 export const faqs = [
-  { q: 'Do you supply crockery in bulk to hotels and restaurants?', a: 'Yes. Dishhouse supplies porcelain and stoneware plates, bowls, platters, cups and accessories in bulk for hotels, restaurants, cafés, caterers and banquet halls. Share the pieces and quantities you need on WhatsApp or by phone and we will send pricing and lead time.' },
+  { q: 'Do you supply crockery in bulk to hotels and restaurants?', a: 'Yes. Dishhouse supplies ceramic and stoneware plates, bowls, platters, cups and accessories in bulk for hotels, restaurants, cafés, caterers and banquet halls. Share the pieces and quantities you need on WhatsApp or by phone and we will send pricing and lead time.' },
   { q: 'Can you print our logo or crest on the crockery?', a: 'Yes. We offer custom decoration with your logo, crest, monogram or colours on most of our shapes. We first make a sample for your approval, then move to production.' },
-  { q: 'Is Dishhouse crockery dishwasher and microwave safe?', a: 'Plain-white and colour-glazed porcelain pieces are made for commercial dishwashers and microwaves. Pieces decorated with real gold or platinum should be hand-washed and must not be used in a microwave.' },
-  { q: 'What is the difference between porcelain and stoneware?', a: 'Porcelain is bright white, dense and fine, ideal for hotels, banquets and fine dining. Stoneware is heavier and earthy, with reactive glazes that make every piece slightly different, ideal for cafés and rustic tables.' },
+  { q: 'Is Dishhouse crockery dishwasher and microwave safe?', a: 'Plain-white and colour-glazed ceramic pieces are made for commercial dishwashers and microwaves. Pieces decorated with real gold or platinum should be hand-washed and must not be used in a microwave.' },
+  { q: 'What is the difference between ceramic and stoneware?', a: 'Ceramic is bright white, dense and fine, ideal for hotels, banquets and fine dining. Stoneware is heavier and earthy, with reactive glazes that make every piece slightly different, ideal for cafés and rustic tables.' },
   { q: 'Do you make crested crockery for armed forces messes?', a: 'Yes. We produce crested dinner plates, quarter plates, bowls and cups for officers’ messes, regiments and clubs, using your insignia in fired-on colour or gold.' },
   { q: 'How do I get a quote or catalogue?', a: `Message us on WhatsApp or call ${site.contact.person} on ${site.contact.phone}. Tell us the items, quantities and delivery location, and we will share the catalogue, prices and timelines.` },
 ];
