@@ -1,20 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero3D from '../components/Hero3D.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { categories, allItems, cover, img, photo, wa, site, faqs } from '../lib/site.js';
+import { categories, allItems, cover, photo, wa, site, faqs } from '../lib/site.js';
 
-const shapes = allItems.length;
 const featured = ['DH-1401', 'DH-802', 'DH-1101', 'DH-1001', 'DH-503', 'DH-911', 'DH-311', 'DH-1403'].map((c) => allItems.find((i) => i.code === c));
 const count = (c) => c.series.reduce((n, s) => n + s.items.length, 0);
 
 const why = [
-  { t: 'Reinforced rims', d: 'Edges are thickened where plates and bowls take the most knocks, so they chip far less in daily service.', i: 'M4 20a16 16 0 0 1 32 0M8 20a12 12 0 0 1 24 0' },
-  { t: 'Stacks tight', d: 'Plates, bowls and cups are shaped to nest, saving shelf space in busy kitchens and on buffet lines.', i: 'M6 14h28M8 20h24M10 26h20M12 32h16' },
-  { t: 'Made to your design', d: 'Send us your logo, crest or pattern and we will put it on the shape you choose, from a sample to full production.', i: 'M20 6l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z' },
-  { t: 'Kitchen-ready', d: 'Plain-glaze pieces are made for commercial dishwashers and microwaves. Gold and platinum pieces are hand-wash only.', i: 'M10 10h20v22H10zM10 16h20M16 22a4 4 0 1 0 8 0 4 4 0 1 0-8 0' },
-  { t: 'Bulk-ready supply', d: 'Hotel openings, banquet halls and caterers get consistent shapes across repeat orders, so replacements always match.', i: 'M6 30V16l14-8 14 8v14M14 30v-8h12v8' },
-  { t: 'Porcelain & stoneware', d: 'Bright white porcelain for classic service, and reactive-glaze stoneware for warm, rustic tables.', i: 'M20 6c8 6 12 12 12 18a12 12 0 0 1-24 0c0-6 4-12 12-18z' },
+  { t: 'Chip-resistant rims', d: 'Thickened, rolled edges on plates and bowls stand up to daily service.', i: 'M4 20a16 16 0 0 1 32 0M9 20a11 11 0 0 1 22 0' },
+  { t: 'Stackable shapes', d: 'Plates, bowls and cups nest neatly to save shelf and buffet space.', i: 'M6 14h28M8 20h24M10 26h20M12 32h16' },
+  { t: 'Custom logo & crest', d: 'Your logo, crest or monogram on the shapes you choose.', i: 'M20 6l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z' },
+  { t: 'Consistent reorders', d: 'Shapes stay the same across batches, so replacements always match.', i: 'M8 20a12 12 0 0 1 21-8M32 20a12 12 0 0 1-21 8M29 6v6h-6M11 34v-6h6' },
+];
+
+const steps = [
+  { t: 'Share your requirement', d: 'Tell us the items, quantities and any logo or crest on WhatsApp or phone.' },
+  { t: 'Choose shapes & sample', d: 'Pick from our collections. For custom work we make a sample for approval.' },
+  { t: 'Production & checks', d: 'Your order is fired and checked piece by piece for rim, glaze and finish.' },
+  { t: 'Packing & delivery', d: 'Packed safely and shipped to your hotel, restaurant or home.' },
 ];
 
 const schema = [{
@@ -22,173 +25,143 @@ const schema = [{
   '@type': 'FAQPage',
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 }];
-
-const steps = [
-  { t: 'Share your idea', d: 'Send your logo, crest, colours or a reference photo on WhatsApp.' },
-  { t: 'Pick the shapes', d: 'Choose plates, bowls and cups from our collections, in the sizes you need.' },
-  { t: 'Approve a sample', d: 'We decorate a sample piece so you can see the colour and finish before production.' },
-  { t: 'Production & delivery', d: 'Your order is fired, quality-checked, packed and shipped to your site.' },
-];
 ---
 <Base schema={schema}>
   <!-- HERO -->
   <section class="hero">
-    <Hero3D />
-    <div class="wrap hero-in">
-      <h1 class="label kick" data-reveal="0.2">Porcelain &amp; stoneware crockery for hotels, restaurants and homes</h1>
-      <p class="display tag" data-split>Bringing <em>warmth</em><br />to the table.</p>
-      <p class="lead" data-reveal="0.5">Plates, bowls, platters and cups for hotels, restaurants, caterers and homes, in plain white, precious-metal and reactive-glaze finishes.</p>
-      <div class="acts" data-reveal="0.65">
-        <a href="/collections/" class="btn">Explore collections
-          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-        <a href={wa('Hello Dishhouse, I would like a quote for tableware.')} target="_blank" rel="noopener" class="btn ghost">Get a quote</a>
+    <img class="hbg" src={photo('proc')} alt="Banquet table laid with white porcelain plates" fetchpriority="high" />
+    <div class="wrap hin">
+      <p class="eyebrow">Bringing warmth to the table</p>
+      <h1>Porcelain &amp; stoneware crockery for hotels, restaurants and homes</h1>
+      <p class="lead">Plates, bowls, platters, cups and custom-decorated tableware, supplied in bulk across India.</p>
+      <div class="acts">
+        <a href="/collections/" class="btn light">View collections</a>
+        <a href={wa('Hello Dishhouse, I would like a quote for crockery.')} target="_blank" rel="noopener" class="btn ghost-light">Get a quote on WhatsApp</a>
       </div>
-    </div>
-    <div class="wrap hero-foot">
-      <div class="stats glass" data-reveal="0.8">
-        <div><b data-count={categories.length}>{categories.length}</b><span>collections</span></div>
-        <div><b><span data-count={shapes}>{shapes}</span>+</b><span>shapes &amp; sizes</span></div>
-        <div><b>2</b><span>bodies: porcelain &amp; stoneware</span></div>
-      </div>
-      <a href="#intro" class="cue mag" aria-label="Scroll to content"><span></span></a>
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <section class="marq light" aria-label="Collections">
-    <div data-marquee class="mq"><div class="mq-in">
-      {[0, 1].map(() => categories.map((c) => <a href={`/collections/${c.slug}/`}>{c.name}<i></i></a>))}
-    </div></div>
-  </section>
-
-  <!-- INTRO -->
-  <section class="intro light band" id="intro">
-    <div class="wrap intro-grid">
-      <div>
-        <p class="label" data-reveal>About Dishhouse</p>
-        <h2 data-split>The plate is the <em>first thing</em> a guest touches.</h2>
-      </div>
-      <div class="intro-r">
-        <p class="lead" data-reveal>Dishhouse supplies porcelain and stoneware to the people who feed others for a living, and to homes that care how a table looks. We design for the realities of service: strong rims, stable feet, shapes that stack, and glazes that stay bright wash after wash.</p>
-        <p class="lead" data-reveal>Choose from our ready collections, or bring your own crest, logo or pattern and we will make it yours.</p>
-        <a href="/about/" class="btn" data-reveal>Our story
-          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      </div>
-    </div>
-    <div class="wrap intro-pics">
-      <div class="ph big" data-clip><img src={photo('intro')} alt="Potter shaping clay on a wheel" loading="lazy" data-parallax="-10" /></div>
-      <div class="ph small" data-clip><img src={photo('stoneware')} alt="Stacked stoneware bowls" loading="lazy" data-parallax="-14" /></div>
-      <div class="tag glass l" data-reveal><b>From clay</b><span>to the pass, every piece is checked for rim, glaze and finish.</span></div>
-    </div>
-  </section>
-
-  <!-- COLLECTIONS: horizontal -->
-  <section class="hs" data-hscroll>
-    <div class="hs-head wrap">
-      <p class="label">Collections</p>
-      <h2 data-split>Fourteen ways to <em>set a table.</em></h2>
-    </div>
-    <div class="hs-track" data-track>
-      {categories.map((c, i) => (
-        <a href={`/collections/${c.slug}/`} class="hcard glass tilt">
-          <span class="n">{String(i + 1).padStart(2, '0')} / {categories.length}</span>
-          <div class="hpic"><img src={cover(c)} alt={`${c.name} by Dishhouse`} loading="lazy" /></div>
-          <div class="hmeta">
-            <p class="grp">{c.group}</p>
-            <h3>{c.name}</h3>
-            <p class="tg">{c.tagline}</p>
-            <p class="ct">{count(c)} pieces <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p>
-          </div>
-          <span class="glare"></span>
-        </a>
+  <!-- TRUST STRIP -->
+  <section class="strip">
+    <div class="wrap sgrid">
+      {why.map((w) => (
+        <div class="si">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d={w.i} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" /></svg>
+          <div><h3>{w.t}</h3><p>{w.d}</p></div>
+        </div>
       ))}
-      <a href="/collections/" class="hcard all">
-        <span>View all<br /><em>collections</em></span>
-        <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec">
+    <div class="wrap two">
+      <div class="ph" data-reveal><img src={photo('intro')} alt="Potter shaping a cup on a wheel" loading="lazy" /></div>
+      <div data-reveal>
+        <span class="eyebrow">About Dishhouse</span>
+        <h2>Crockery made for real service</h2>
+        <hr class="rule" />
+        <p class="lead" style="margin-top:22px">Dishhouse supplies porcelain and stoneware tableware to hotels, restaurants, caterers, institutions and homes. Our pieces are designed for busy kitchens: strong rims, stable feet, shapes that stack and glazes that stay bright wash after wash.</p>
+        <p class="lead" style="margin-top:14px">Choose from our ready collections, or send us your logo or crest and we will make it your own.</p>
+        <a href="/about/" class="btn outline" style="margin-top:28px">More about us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section class="sec bg-cream">
+    <div class="wrap">
+      <div class="shead center">
+        <span class="eyebrow">Our range</span>
+        <h2>Shop by collection</h2>
+        <hr class="rule" />
+      </div>
+      <div class="cgrid">
+        {categories.map((c) => (
+          <a href={`/collections/${c.slug}/`} class="cc" data-reveal>
+            <div class="cpic"><img src={cover(c)} alt={`${c.name} collection`} loading="lazy" /></div>
+            <div class="cm">
+              <h3>{c.name}</h3>
+              <p>{count(c)} products</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="center" style="margin-top:40px"><a href="/collections/" class="btn">View all collections</a></div>
     </div>
   </section>
 
   <!-- MATERIALS -->
-  <section class="mat light-2 band">
+  <section class="sec">
     <div class="wrap">
-      <p class="label" data-reveal>Two bodies, one standard</p>
-      <h2 data-split>Porcelain or <em>stoneware?</em></h2>
-      <div class="mat-grid">
-        <a href="/collections/plates/" class="mpanel por" data-clip>
-          <img src={photo('porcelain')} alt="Stack of white porcelain plates" data-parallax="-10" loading="lazy" />
-          <div class="mtext glass l">
-            <h3>Porcelain</h3>
-            <p>Bright white, fine and dense. The classic choice for hotels, banquets and fine dining, and the base for gold, platinum and custom decoration.</p>
-          </div>
-        </a>
-        <a href="/collections/stoneware/" class="mpanel sto" data-clip>
-          <img src={photo('stoneware')} alt="Speckled stoneware bowls" data-parallax="-10" loading="lazy" />
-          <div class="mtext glass">
-            <h3>Stoneware</h3>
-            <p>Heavier, earthy and full of character. Reactive glazes pool and break over the clay, so no two pieces are quite the same.</p>
-          </div>
-        </a>
+      <div class="shead center">
+        <span class="eyebrow">Materials</span>
+        <h2>Porcelain or stoneware?</h2>
+        <hr class="rule" />
       </div>
-    </div>
-  </section>
-
-  <!-- WHY -->
-  <section class="why band">
-    <div class="wrap">
-      <div class="why-head">
-        <h2 data-split>Built for the <em>busiest</em> kitchens.</h2>
-        <p class="lead" data-reveal>Good crockery disappears into the experience. Here is what goes into making ours last.</p>
-      </div>
-      <div class="why-grid" data-stagger>
-        {why.map((w) => (
-          <div class="wcard glass tilt">
-            <svg viewBox="0 0 40 40" aria-hidden="true"><path d={w.i} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></svg>
-            <h3>{w.t}</h3>
-            <p>{w.d}</p>
-            <span class="glare"></span>
-          </div>
-        ))}
+      <div class="mats">
+        <a href="/collections/plates/" class="mat" data-reveal>
+          <div class="mimg"><img src={photo('porcelain')} alt="Stack of white porcelain plates" loading="lazy" /></div>
+          <h3>Porcelain</h3>
+          <p>Bright white, dense and fine. The classic choice for hotels, banquets and fine dining, and the base for gold, platinum and custom decoration.</p>
+          <span class="link">View porcelain plates →</span>
+        </a>
+        <a href="/collections/stoneware/" class="mat" data-reveal>
+          <div class="mimg"><img src={photo('stoneware')} alt="Speckled stoneware bowls" loading="lazy" /></div>
+          <h3>Stoneware</h3>
+          <p>Heavier and earthy, with reactive glazes that make every piece slightly different. Ideal for cafés, resorts and rustic tables.</p>
+          <span class="link">View stoneware →</span>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- PROCESS -->
-  <section class="proc light band">
+  <section class="sec bg-cream">
     <div class="wrap">
-      <div class="proc-head">
-        <p class="label" data-reveal>Custom decoration</p>
-        <h2 data-split>Your crest. Your logo. <em>Our kiln.</em></h2>
+      <div class="shead center">
+        <span class="eyebrow">Custom & bulk orders</span>
+        <h2>How ordering works</h2>
+        <hr class="rule" />
       </div>
-      <ol class="steps" data-stagger>
+      <ol class="steps">
         {steps.map((s, i) => (
-          <li>
+          <li class="box" data-reveal>
             <span class="num">{i + 1}</span>
             <h3>{s.t}</h3>
             <p>{s.d}</p>
           </li>
         ))}
       </ol>
-      <div class="proc-cta" data-reveal>
-        <div class="ph pc"><img src={photo('proc')} alt="Formal banquet table set with porcelain" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="fhead">
         <div>
-          <p class="lead">Messes, hotels, clubs and brands use custom crockery to make every table unmistakably theirs.</p>
-          <a class="btn" href={wa('Hello Dishhouse, I would like custom-decorated crockery.')} target="_blank" rel="noopener">Start a custom order
-            <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <span class="eyebrow">Popular products</span>
+          <h2>Customer favourites</h2>
         </div>
+        <a href="/collections/" class="link">See all products →</a>
+      </div>
+      <div class="grid">
+        {featured.map((it) => <ProductCard item={it} showCat />)}
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="faq light band" id="faq">
-    <div class="wrap fgrid">
+  <section class="sec bg-cream" id="faq">
+    <div class="wrap faq">
       <div>
-        <p class="label" data-reveal>Questions</p>
-        <h2 data-split>Crockery <em>questions,</em> answered.</h2>
-        <p class="lead" data-reveal>Can't find what you need? Call or WhatsApp {site.contact.person} on {site.contact.phone}.</p>
+        <span class="eyebrow">FAQ</span>
+        <h2>Frequently asked questions</h2>
+        <hr class="rule" />
+        <p class="lead" style="margin-top:22px">Still have a question? Call or WhatsApp {site.contact.person} on <a href={`tel:${site.contact.tel}`} class="tel">{site.contact.phone}</a>.</p>
       </div>
-      <div class="qs" data-stagger>
+      <div class="qs">
         {faqs.map((f, i) => (
           <details open={i === 0}>
             <summary><h3>{f.q}</h3><span aria-hidden="true"></span></summary>
@@ -198,155 +171,73 @@ const steps = [
       </div>
     </div>
   </section>
-
-  <!-- FEATURED -->
-  <section class="feat light-2 band">
-    <div class="wrap">
-      <div class="feat-head">
-        <h2 data-split>Pieces people <em>ask about.</em></h2>
-        <a href="/collections/" class="btn" data-reveal>All collections
-          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      </div>
-      <div class="grid" data-stagger>
-        {featured.map((it) => <ProductCard item={it} showCat />)}
-      </div>
-    </div>
-  </section>
 </Base>
 
 <style>
-  /* hero */
-  .hero {
-    min-height: 100svh; display: grid; grid-template-rows: 1fr auto; overflow: hidden;
-    background:
-      radial-gradient(60% 70% at 75% 45%, rgba(143, 168, 128, 0.28), transparent 70%),
-      radial-gradient(50% 60% at 10% 100%, rgba(140, 120, 90, 0.18), transparent 70%),
-      var(--basalt);
-  }
-  .hero-in { position: relative; z-index: 2; align-self: center; padding-top: 130px; pointer-events: none; }
-  .hero-in a { pointer-events: auto; }
-  .hero .kick { font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: 0; line-height: 1.4; max-width: none; margin: 0; }
-  .hero .tag { font-size: clamp(48px, 8.4vw, 128px); margin: 24px 0 28px; max-width: 16ch; }
-  .hero .tag em { font-style: italic; color: var(--cobalt-2); }
-  .hero .lead { max-width: 44ch; }
-  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .hero-foot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-bottom: 32px; padding-top: 40px; }
-  .stats { display: grid; grid-template-columns: repeat(3, auto); gap: clamp(18px, 3vw, 44px); padding: 20px 28px; }
-  .stats div { display: grid; gap: 2px; }
-  .stats b { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1; }
-  .stats div > span { font-size: 13px; color: var(--mute-d); }
-  .cue { width: 54px; height: 86px; border-radius: 999px; border: 1px solid var(--line-d); display: grid; justify-items: center; padding-top: 14px; flex: none; }
-  .cue span { width: 4px; height: 14px; border-radius: 4px; background: var(--lime); animation: cue 2s var(--ease) infinite; }
-  @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(34px); opacity: 0; } 100% { opacity: 0; } }
-  @media (max-width: 900px) {
-    .hero-in { align-self: start; padding-top: 120px; }
-    .hero { grid-template-rows: auto 1fr; }
-    .hero-foot { align-self: end; padding-top: 46vh; }
-    .cue { display: none; }
-    .hero .lead { max-width: 34ch; }
-  }
-  @media (max-width: 560px) { .hero-foot { padding-top: 62vh; } .stats { display: none; } .x{ grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 16px 18px; width: 100%; } .stats div > span { font-size: 12px; } }
+  .hero { position: relative; min-height: min(78vh, 680px); display: grid; align-items: center; background: var(--green-d); overflow: hidden; }
+  .hbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24, 36, 22, 0.88) 0%, rgba(24, 36, 22, 0.7) 45%, rgba(24, 36, 22, 0.25) 100%); }
+  .hin { position: relative; z-index: 1; padding-block: 80px; }
+  .hero .eyebrow { color: #c6d8be; }
+  .hero h1 { color: #fff; max-width: 21ch; font-size: clamp(36px, 4.4vw, 56px); }
+  .hero .lead { color: #e3eadf; margin-top: 20px; max-width: 48ch; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-  /* marquee */
-  .marq { padding: 26px 0; border-bottom: 1px solid var(--line-l); overflow: hidden; }
-  .mq-in { display: flex; width: max-content; will-change: transform; }
-  .mq a { display: inline-flex; align-items: center; gap: 34px; padding-right: 34px; font-family: var(--serif); font-size: clamp(28px, 4vw, 54px); letter-spacing: -0.02em; white-space: nowrap; transition: color 0.3s; }
-  .mq a:hover { color: var(--cobalt); }
-  .mq i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--cobalt); }
-  @media (prefers-reduced-motion: reduce) { .mq { overflow-x: auto; } }
+  .strip { border-bottom: 1px solid var(--line); }
+  .sgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .si { display: flex; gap: 14px; padding: 28px 20px; border-right: 1px solid var(--line); }
+  .si:first-child { padding-left: 0; } .si:last-child { border-right: 0; }
+  .si svg { width: 38px; height: 38px; flex: none; color: var(--green); }
+  .si h3 { font-family: var(--sans); font-size: 15.5px; font-weight: 700; }
+  .si p { font-size: 14px; color: var(--mute); line-height: 1.55; margin-top: 4px; }
+  @media (max-width: 960px) { .sgrid { grid-template-columns: 1fr 1fr; } .si { border-right: 0; border-bottom: 1px solid var(--line); padding-left: 0; } }
+  @media (max-width: 560px) { .sgrid { grid-template-columns: 1fr; } }
 
-  /* intro */
-  .intro { overflow: hidden; }
-  .intro-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(30px, 6vw, 100px); align-items: center; position: relative; z-index: 1; }
-  .intro h2 { margin-top: 20px; }
-  .intro-r { display: grid; gap: 22px; justify-items: start; }
-  .intro-pics { position: relative; display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; margin-top: clamp(60px, 8vw, 110px); align-items: end; }
-  .intro-pics .big { aspect-ratio: 16 / 10; }
-  .intro-pics .small { aspect-ratio: 4 / 5; }
-  .intro-pics .tag { position: absolute; left: calc(var(--gut) + 22px); bottom: 22px; padding: 18px 22px; max-width: 320px; display: grid; gap: 4px; font-size: 14px; color: var(--mute); }
-  .intro-pics .tag b { font-family: var(--serif); font-weight: 400; font-size: 22px; color: var(--ink); }
-  @media (max-width: 900px) { .intro-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .intro-pics { grid-template-columns: 1fr; } .intro-pics .small { display: none; } .intro-pics .tag { position: static; max-width: none; } }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .ph { border-radius: var(--r); overflow: hidden; aspect-ratio: 5 / 4; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
 
-  /* horizontal collections */
-  .hs { padding: clamp(90px, 10vw, 130px) 0 70px; overflow: hidden; background: var(--basalt); }
-  .hs-head { margin-bottom: 50px; }
-  .hs-head h2 { margin-top: 18px; }
-  .hs-track { display: flex; gap: 22px; padding-inline: var(--gut); width: max-content; }
-  .hcard { position: relative; width: clamp(290px, 28vw, 380px); flex: none; padding: 16px; display: flex; flex-direction: column; overflow: hidden; transition: transform 0.6s var(--ease); }
-  .n { position: absolute; top: 26px; left: 28px; z-index: 2; font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
-  .hpic { aspect-ratio: 1.05; border-radius: 16px; overflow: hidden; background: var(--basalt-3); }
-  .hpic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.3s var(--ease); }
-  .hcard:hover .hpic img { transform: scale(1.08); }
-  .n { background: rgba(27, 36, 25, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 4px 10px; border-radius: 999px; color: var(--lime) !important; }
-  .hmeta { padding: 20px 8px 6px; display: grid; gap: 6px; }
-  .grp { font-size: 13px; color: var(--mute-d); }
-  .tg { color: var(--mute-d); font-size: 15px; }
-  .ct { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 650; font-size: 14px; color: var(--cobalt-2); }
-  .ct svg { width: 14px; }
-  .glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(400px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.14), transparent 45%); opacity: 0; transition: opacity 0.4s; }
-  .tilt:hover .glare { opacity: 1; }
-  .hcard.all { display: grid; place-items: center; align-content: center; gap: 24px; text-align: center; border-radius: var(--r); border: 1px dashed var(--line-d); font-family: var(--serif); font-size: 40px; line-height: 1.05; }
-  .hcard.all em { color: var(--cobalt-2); }
-  .hcard.all svg { width: 60px; height: 60px; padding: 18px; border-radius: 50%; background: var(--cobalt); color: #fff; transition: transform 0.6s var(--ease); }
-  .hcard.all:hover svg { transform: rotate(-45deg); }
-  @media (max-width: 900px) {
-    .hs-track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 20px; scrollbar-width: none; }
-    .hcard { scroll-snap-align: center; width: 78vw; }
-  }
+  .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 20px; }
+  .cc { background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; transition: box-shadow 0.25s; }
+  .cc:hover { box-shadow: var(--shadow); }
+  .cpic { aspect-ratio: 4 / 3; overflow: hidden; }
+  .cpic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .cc:hover .cpic img { transform: scale(1.04); }
+  .cm { padding: 14px 16px 16px; }
+  .cm h3 { font-size: 22px; }
+  .cc:hover h3 { color: var(--green); }
+  .cm p { font-size: 14px; color: var(--mute); }
+  @media (max-width: 600px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .cm { padding: 10px 12px 12px; } .cm h3 { font-size: 18px; } }
 
-  /* materials */
-  .mat h2 { margin: 18px 0 50px; }
-  .mat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .mpanel { position: relative; min-height: clamp(440px, 52vw, 680px); border-radius: 28px; overflow: hidden; display: grid; place-items: center; }
-  .por { background: radial-gradient(80% 70% at 40% 30%, #fbfaf6, #d9d3c6); }
-  .sto { background: radial-gradient(80% 70% at 40% 30%, #4a4642, #1d1c1a); color: var(--lime); }
-  .mpanel img { position: absolute; inset: 0; width: 100%; height: 120%; object-fit: cover; transition: scale 1.4s var(--ease); }
-  .mpanel:hover img { scale: 1.05; }
-  .mtext { position: absolute; left: 18px; right: 18px; bottom: 18px; padding: 24px 26px; display: grid; gap: 8px; }
-  .mtext p { font-size: 15px; opacity: 0.85; max-width: 46ch; }
-  @media (max-width: 800px) { .mat-grid { grid-template-columns: 1fr; } }
+  .mats { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .mat { display: grid; gap: 10px; align-content: start; }
+  .mimg { aspect-ratio: 16 / 10; border-radius: var(--r); overflow: hidden; margin-bottom: 10px; }
+  .mimg img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .mat:hover .mimg img { transform: scale(1.03); }
+  .mat p { color: var(--text); max-width: 54ch; }
+  @media (max-width: 760px) { .mats { grid-template-columns: 1fr; } }
 
-  /* why */
-  .why { background: radial-gradient(60% 50% at 0% 0%, rgba(143, 168, 128, 0.2), transparent 60%), var(--basalt-2); }
-  .why-head { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: end; margin-bottom: 60px; }
-  .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .wcard { position: relative; padding: 32px 28px 34px; display: grid; gap: 12px; align-content: start; transition: transform 0.6s var(--ease); }
-  .wcard svg { width: 44px; height: 44px; color: var(--cobalt-2); margin-bottom: 18px; }
-  .wcard p { color: var(--mute-d); font-size: 15px; }
-  @media (max-width: 900px) { .why-head { grid-template-columns: 1fr; } .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .why-grid { grid-template-columns: 1fr; } }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .steps li { padding: 28px 24px; display: grid; gap: 8px; align-content: start; }
+  .num { width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 700; margin-bottom: 8px; }
+  .steps p { font-size: 15px; color: var(--mute); }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
 
-  /* process */
-  .proc-head h2 { margin-top: 18px; max-width: 16ch; }
-  .steps { list-style: none; padding: 0; margin: 60px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line-l); }
-  .steps li { padding: 30px 26px 10px 0; display: grid; gap: 10px; align-content: start; position: relative; }
-  .steps li::before { content: ''; position: absolute; top: -1px; left: 0; width: 40%; height: 2px; background: var(--cobalt); }
-  .num { font-family: var(--serif); font-size: 56px; line-height: 1; color: var(--cobalt); margin-bottom: 14px; }
-  .steps p { color: var(--mute); font-size: 15px; }
-  .proc-cta { margin-top: 70px; display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 5vw, 70px); align-items: center; padding: clamp(24px, 4vw, 44px); border-radius: 28px; background: var(--lime-2); }
-  .proc-cta .pc { width: clamp(220px, 30vw, 420px); aspect-ratio: 4 / 3; border-radius: 20px; }
-  .proc-cta .pc img { height: 100%; }
-  .proc-cta div { display: grid; gap: 24px; justify-items: start; }
-  @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .proc-cta { grid-template-columns: 1fr; justify-items: center; } }
+  .fhead { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; }
 
-  /* faq */
-  .fgrid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 6vw, 90px); align-items: start; }
-  .fgrid h2 { margin: 18px 0 24px; }
-  .qs { border-top: 1px solid var(--line-l); }
-  details { border-bottom: 1px solid var(--line-l); }
-  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; min-height: 44px; }
+  .faq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
+  .tel { color: var(--green); font-weight: 700; }
+  .qs { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; }
   summary::-webkit-details-marker { display: none; }
-  summary h3 { font-size: clamp(21px, 2vw, 26px); }
-  summary span { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-l); position: relative; transition: background 0.3s, transform 0.4s var(--ease); }
-  summary span::before, summary span::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; translate: -50% -50%; }
-  summary span::after { rotate: 90deg; transition: rotate 0.3s; }
-  details[open] summary span { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+  summary h3 { font-family: var(--sans); font-size: 16.5px; font-weight: 700; }
+  summary span { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); position: relative; background: #fff; }
+  summary span::before, summary span::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.6px; background: var(--green); translate: -50% -50%; }
+  summary span::after { rotate: 90deg; }
   details[open] summary span::after { rotate: 0deg; }
-  details p { color: var(--mute); padding: 0 50px 24px 0; max-width: 70ch; }
-  @media (max-width: 900px) { .fgrid { grid-template-columns: 1fr; } }
-
-  /* featured */
-  .feat-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 50px; }
+  details p { color: var(--text); padding: 0 40px 22px 0; }
+  @media (max-width: 860px) { .faq { grid-template-columns: 1fr; } }
 </style>

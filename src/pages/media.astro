@@ -1,87 +1,76 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { img, wa, allItems, lookbook, photo } from '../lib/site.js';
+import { wa, allItems, lookbook, photo } from '../lib/site.js';
 
 const look = ['DH-1401', 'DH-1101', 'DH-1001', 'DH-802', 'DH-911', 'DH-1305', 'DH-1403', 'DH-1201', 'DH-511', 'DH-1103', 'DH-1004', 'DH-1301'].map((c) => allItems.find((i) => i.code === c));
-const tones = ['#2a2d2b', '#e9e4da', '#cfd7c9', '#f1ede5', '#d6dde6', '#3a3532', '#dfe6e3', '#ece5dd', '#e5e1d8', '#e8e2ee', '#d8d2c6', '#efe9df'];
 ---
 <Base title="Lookbook & Crockery Catalogue" description="See the Dishhouse crockery lookbook and request our latest catalogue of porcelain and stoneware plates, bowls, platters and cups for hotels and restaurants.">
-  <PageHero crumbs={[{ label: 'Media' }]} label="Media & downloads" image={photo('media')} alt="Shelves of colourful ceramic mugs and plates">
-    <Fragment slot="title">The <em>lookbook.</em></Fragment>
-    <Fragment slot="lead">A closer look at our shapes and finishes, plus our catalogue, exhibitions and brand resources.</Fragment>
+  <PageHero crumbs={[{ label: 'Media' }]} image={photo('media')} title="Media & catalogue">
+    <Fragment slot="lead">A look at our shapes and finishes, plus our catalogue and exhibitions.</Fragment>
   </PageHero>
 
-  <section class="light band">
+  <section class="sec">
     <div class="wrap">
-      <div class="masonry">
+      <div class="shead">
+        <span class="eyebrow">Gallery</span>
+        <h2>Lookbook</h2>
+        <hr class="rule" />
+      </div>
+      <div class="gal">
         {look.map((it, i) => (
-          <a href={`/collections/${it.category}/`} class:list={['tile', { tall: i % 5 === 0, dark: [0, 5].includes(i) }]} style={`--t:${tones[i]}`} data-reveal={(i % 3) * 0.08}>
-            <img src={lookbook[i]} alt={it.name} loading="lazy" />
-            <span class="cap glass l">{it.name}<small>{it.categoryName}</small></span>
+          <a href={`/collections/${it.category}/`} class="g" data-reveal>
+            <div class="gi"><img src={lookbook[i]} alt={it.name} loading="lazy" /></div>
+            <p><b>{it.name}</b><span>{it.categoryName}</span></p>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="band dl">
-    <div class="wrap dgrid">
-      <div class="cat glass tilt">
-        <div class="book" aria-hidden="true">
-          <img src={photo('book')} alt="" />
-          <span>Dishhouse<br /><em>Catalogue</em></span>
-        </div>
-        <span class="glare"></span>
-      </div>
+  <section class="sec bg-cream">
+    <div class="wrap two">
+      <div class="ph"><img src={photo('book')} alt="Porcelain plate with gold rim" loading="lazy" /></div>
       <div>
-        <p class="label" data-reveal>Catalogue</p>
-        <h2 data-split>The full range, <em>in one file.</em></h2>
-        <p class="lead" data-reveal>Every shape, size and code in our current collections. Ask on WhatsApp and we will send the latest PDF catalogue and price list.</p>
-        <a class="btn blue" href={wa('Hello Dishhouse, please send me your latest catalogue.')} target="_blank" rel="noopener" data-reveal>Request the catalogue
-          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <span class="eyebrow">Catalogue</span>
+        <h2>Get our latest catalogue</h2>
+        <hr class="rule" />
+        <p class="lead" style="margin-top:22px">Every shape, size and code in our current collections, with the latest price list. Message us on WhatsApp and we will send the PDF.</p>
+        <a class="btn" style="margin-top:28px" href={wa('Hello Dishhouse, please send me your latest catalogue.')} target="_blank" rel="noopener">Request the catalogue</a>
       </div>
     </div>
   </section>
 
-  <section class="light-2 band">
-    <div class="wrap ex">
+  <section class="sec">
+    <div class="wrap two">
       <div>
-        <p class="label" data-reveal>Exhibitions &amp; events</p>
-        <h2 data-split>Meet us at the <em>next show.</em></h2>
+        <span class="eyebrow">Exhibitions & events</span>
+        <h2>Meet us at the next show</h2>
+        <hr class="rule" />
+        <p class="lead" style="margin-top:22px">We show new collections at hospitality and food-service trade fairs. Photos and dates from upcoming exhibitions will be posted here.</p>
       </div>
-      <div class="exbox glass l" data-reveal>
-        <p>We showcase new collections at hospitality and food-service trade fairs. Photos and dates from upcoming exhibitions will be posted here.</p>
-        <a class="btn" href={wa('Hello Dishhouse, which exhibition will you be at next?')} target="_blank" rel="noopener">Ask about upcoming shows</a>
+      <div class="box ev">
+        <p>Want to see samples in person?</p>
+        <a class="btn outline" href={wa('Hello Dishhouse, which exhibition will you be at next?')} target="_blank" rel="noopener">Ask about upcoming shows</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .masonry { columns: 3 280px; column-gap: 18px; }
-  .tile { break-inside: avoid; display: grid; place-items: center; position: relative; margin-bottom: 18px; aspect-ratio: 1; border-radius: 24px; overflow: hidden; background: var(--t); }
-  .tile.tall { aspect-ratio: 0.75; }
-  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
-  .tile:hover img { transform: scale(1.07); }
-  .cap { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 12px 16px; border-radius: 14px; font-family: var(--serif); font-size: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; translate: 0 calc(100% + 14px); transition: translate 0.6s var(--ease); }
-  .cap small { font-family: var(--sans); font-size: 12px; color: var(--mute); }
-  .tile:hover .cap, .tile:focus-visible .cap { translate: 0 0; }
-  @media (hover: none) { .cap { translate: 0 0; } }
-  .dl { background: var(--basalt-2); }
-  .dgrid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
-  .dgrid h2 { margin: 18px 0 22px; }
-  .dgrid .btn { margin-top: 30px; }
-  .cat { position: relative; padding: 30px; transition: transform 0.6s var(--ease); }
-  .book { aspect-ratio: 0.72; border-radius: 6px 16px 16px 6px; background: linear-gradient(120deg, #f4f0e8, #d8d0c1); color: var(--ink); position: relative; overflow: hidden; box-shadow: -8px 0 0 #b7ad9b inset, 0 40px 60px -30px #000; display: grid; align-content: end; padding: 28px; }
-  .book img { position: absolute; inset: 0 0 38% 0; width: 100%; height: 62%; object-fit: cover; }
-  .book span { font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); line-height: 1; position: relative; }
-  .book em { color: var(--cobalt); }
-  .glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(400px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.14), transparent 45%); opacity: 0; transition: opacity 0.4s; }
-  .cat:hover .glare { opacity: 1; }
-  .ex { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: end; }
-  .ex h2 { margin-top: 18px; }
-  .exbox { padding: 30px; display: grid; gap: 22px; justify-items: start; }
-  .exbox p { color: var(--mute); }
-  @media (max-width: 860px) { .dgrid, .ex { grid-template-columns: 1fr; } .cat { max-width: 380px; } }
+  .gal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .g { display: grid; gap: 10px; }
+  .gi { aspect-ratio: 1; border-radius: var(--r); overflow: hidden; }
+  .gi img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .g:hover img { transform: scale(1.04); }
+  .g p { display: grid; font-size: 14px; color: var(--mute); }
+  .g b { color: var(--ink); font-size: 15px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .ph { border-radius: var(--r); overflow: hidden; aspect-ratio: 5 / 4; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .ev { padding: 32px; display: grid; gap: 18px; justify-items: start; }
+  .ev p { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--ink); }
+  @media (max-width: 960px) { .gal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .gal { grid-template-columns: 1fr 1fr; } }
 </style>

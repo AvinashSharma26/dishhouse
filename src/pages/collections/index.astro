@@ -5,61 +5,44 @@ import { categories, groups, cover, photo } from '../../lib/site.js';
 const count = (c) => c.series.reduce((n, s) => n + s.items.length, 0);
 ---
 <Base title="Porcelain & Stoneware Crockery Collections" description="Browse 14 Dishhouse crockery collections: porcelain plates, bowls, platters, cups, gold rim, stoneware, crested mess crockery and dinner sets.">
-  <PageHero crumbs={[{ label: 'Collections' }]} label="The full range" image={photo('collections')} alt="Shelves of plates and bowls">
-    <Fragment slot="title">Crockery collections for <em>every table.</em></Fragment>
-    <Fragment slot="lead">Fourteen collections across porcelain hotelware, decorative ranges, stoneware, institutional crockery and retail gift sets.</Fragment>
+  <PageHero crumbs={[{ label: 'Collections' }]} image={photo('collections')} title="Crockery collections">
+    <Fragment slot="lead">Fourteen collections of porcelain hotelware, decorative crockery, stoneware, institutional crockery and gift sets.</Fragment>
   </PageHero>
 
-  <section class="light band cols">
+  <section class="sec">
     <div class="wrap">
-      <div class="filters" role="group" aria-label="Filter collections" data-reveal>
-        <button class="chip on" data-f="all" aria-pressed="true">All</button>
-        {groups.map((g) => <button class="chip" data-f={g} aria-pressed="false">{g}</button>)}
-      </div>
-      <div class="cgrid" data-stagger>
-        {categories.map((c) => (
-          <a href={`/collections/${c.slug}/`} class="ccard glass l tilt" data-g={c.group}>
-            <div class="cpic"><img src={cover(c)} alt={`${c.name} collection`} loading="lazy" /></div>
-            <div class="cmeta">
-              <p class="grp">{c.group} · {count(c)} pieces</p>
-              <h2>{c.name}</h2>
-              <p class="tg">{c.tagline}</p>
-            </div>
-            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          </a>
-        ))}
-      </div>
+      {groups.map((g) => (
+        <div class="grp">
+          <h2>{g}</h2>
+          <div class="cgrid">
+            {categories.filter((c) => c.group === g).map((c) => (
+              <a href={`/collections/${c.slug}/`} class="cc">
+                <div class="cpic"><img src={cover(c)} alt={`${c.name} collection`} loading="lazy" /></div>
+                <div class="cm">
+                  <h3>{c.name}</h3>
+                  <p>{c.tagline}</p>
+                  <span class="link">{count(c)} products →</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 </Base>
 
 <style>
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
-  .chip { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line-l); background: transparent; cursor: pointer; font-weight: 600; font-size: 14px; transition: background 0.3s, color 0.3s, border-color 0.3s; }
-  .chip:hover { border-color: var(--ink); }
-  .chip.on { background: var(--ink); color: var(--lime); border-color: var(--ink); }
-  .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
-  .ccard { position: relative; padding: 14px; display: grid; transition: transform 0.6s var(--ease); }
-  .ccard.hid { display: none; }
-  .cpic { aspect-ratio: 1.25; border-radius: 16px; overflow: hidden; background: var(--lime-2); }
-  .cpic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.3s var(--ease); }
-  .ccard:hover .cpic img { transform: scale(1.08); }
-  .cmeta { padding: 18px 8px 8px; display: grid; gap: 6px; }
-  .cmeta h2 { font-size: clamp(28px, 2.6vw, 36px); }
-  .grp { font-size: 13px; color: var(--mute); }
-  .tg { color: var(--mute); }
-  .go { position: absolute; top: 26px; right: 26px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--lime); transition: background 0.3s, transform 0.5s var(--ease); }
-  .go svg { width: 16px; }
-  .ccard:hover .go { background: var(--cobalt); transform: rotate(45deg); }
+  .grp + .grp { margin-top: 64px; }
+  .grp h2 { font-size: clamp(28px, 3vw, 36px); border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 26px; }
+  .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 22px; }
+  .cc { background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; transition: box-shadow 0.25s; display: flex; flex-direction: column; }
+  .cc:hover { box-shadow: var(--shadow); }
+  .cpic { aspect-ratio: 4 / 3; overflow: hidden; }
+  .cpic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .cc:hover .cpic img { transform: scale(1.04); }
+  .cm { padding: 16px 18px 12px; display: grid; gap: 4px; }
+  .cm h3 { font-size: 24px; }
+  .cm p { font-size: 14.5px; color: var(--mute); }
+  @media (max-width: 600px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .cm { padding: 10px 12px; } .cm h3 { font-size: 19px; } .cm p { display: none; } }
 </style>
-
-<script>
-  const chips = document.querySelectorAll('[data-f]');
-  const cards = document.querySelectorAll('[data-g]');
-  chips.forEach((c) => c.addEventListener('click', () => {
-    chips.forEach((x) => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
-    const f = c.dataset.f;
-    cards.forEach((k) => k.classList.toggle('hid', f !== 'all' && k.dataset.g !== f));
-    import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => ScrollTrigger.refresh());
-  }));
-</script>

@@ -3,9 +3,11 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 ---
 <Base title="Page not found" noindex>
-  <PageHero crumbs={[{ label: '404' }]} label="Error 404" image="/photos/w-1587334207810-4915c4e40c67.webp" alt="Empty white saucer">
-    <Fragment slot="title">This plate is <em>empty.</em></Fragment>
+  <PageHero crumbs={[{ label: '404' }]} title="Page not found">
     <Fragment slot="lead">The page you were looking for has moved or no longer exists.</Fragment>
-    <a href="/" class="btn" style="margin-top:34px">Back to home</a>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+      <a href="/" class="btn light">Back to home</a>
+      <a href="/collections/" class="btn ghost-light">View collections</a>
+    </div>
   </PageHero>
 </Base>

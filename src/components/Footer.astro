@@ -3,73 +3,63 @@ import { nav, categories, site, wa } from '../lib/site.js';
 import Logo from './Logo.astro';
 const year = new Date().getFullYear();
 ---
+<section class="cta-band">
+  <div class="wrap cb">
+    <div>
+      <h2>Planning a hotel, restaurant or event order?</h2>
+      <p>Share the pieces and quantities you need. We will send prices, samples and delivery timelines.</p>
+    </div>
+    <div class="acts">
+      <a class="btn light" href={wa('Hello Dishhouse, I would like a quote.')} target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="btn ghost-light" href={`tel:${site.contact.tel}`}>Call {site.contact.phone}</a>
+    </div>
+  </div>
+</section>
 <footer class="foot">
-  <div class="wrap">
-    <div class="top">
-      <div class="pitch">
-        <div class="flogo"><Logo tone="cream" /></div>
-        <h2 data-split>Let's set a<br /><em>better table.</em></h2>
-        <div class="acts">
-          <a class="btn blue" href={wa('Hello Dishhouse, I would like a quote.')} target="_blank" rel="noopener">WhatsApp us
-            <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-          <a class="btn ghost" href={`tel:${site.contact.tel}`}>{site.contact.phone}</a>
-        </div>
-      </div>
-      <div class="cols">
-        <div>
-          <p class="h">Explore</p>
-          <a href="/">Home</a>
-          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-        </div>
-        <div>
-          <p class="h">Collections</p>
-          {categories.slice(0, 7).map((c) => <a href={`/collections/${c.slug}/`}>{c.name}</a>)}
-        </div>
-        <div>
-          <p class="h">&nbsp;</p>
-          {categories.slice(7).map((c) => <a href={`/collections/${c.slug}/`}>{c.name}</a>)}
-        </div>
-        <div>
-          <p class="h">Talk to us</p>
-          <p>{site.contact.person}</p>
-          <a href={`tel:${site.contact.tel}`}>{site.contact.phone}</a>
-          <a href={wa('Hello Dishhouse')} target="_blank" rel="noopener">WhatsApp</a>
-          <p class="mut">{site.domain}</p>
-        </div>
-      </div>
+  <div class="wrap cols">
+    <div class="about">
+      <Logo tone="cream" />
+      <p>Porcelain and stoneware crockery for hotels, restaurants, caterers, institutions and homes across India, with custom logo and crest decoration.</p>
     </div>
-    <div class="emb" aria-hidden="true"><img src="/brand/logo-full-cream.webp" alt="" loading="lazy" /></div>
-    <div class="base">
-      <p>© {year} Dishhouse. All rights reserved.</p>
-      <p>Porcelain &amp; stoneware tableware, India</p>
+    <div>
+      <p class="h">Company</p>
+      <a href="/">Home</a>
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
     </div>
+    <div>
+      <p class="h">Collections</p>
+      {categories.slice(0, 7).map((c) => <a href={`/collections/${c.slug}/`}>{c.name}</a>)}
+      <a href="/collections/">View all</a>
+    </div>
+    <div>
+      <p class="h">Contact</p>
+      <p>{site.contact.person}</p>
+      <a href={`tel:${site.contact.tel}`}>{site.contact.phone}</a>
+      <a href={wa('Hello Dishhouse')} target="_blank" rel="noopener">WhatsApp</a>
+      <p>{site.domain}</p>
+    </div>
+  </div>
+  <div class="wrap base">
+    <p>© {year} Dishhouse. All rights reserved.</p>
+    <p><a href="/sitemap-index.xml">Sitemap</a></p>
   </div>
 </footer>
 
 <style>
-  .foot { background: #141c12; padding: clamp(90px, 12vw, 160px) 0 28px; overflow: hidden; position: relative; }
-  .foot::before {
-    content: ''; position: absolute; left: 50%; bottom: -30vw; translate: -50% 0; width: 120vw; height: 60vw;
-    background: radial-gradient(closest-side, rgba(143, 168, 128, 0.35), transparent); pointer-events: none;
-  }
-  .top { display: grid; grid-template-columns: 1.1fr 1.4fr; gap: clamp(40px, 6vw, 90px); position: relative; }
-  .flogo { margin-bottom: 40px; color: var(--lime); }
-  .emb { display: grid; place-items: center; margin: clamp(60px, 8vw, 110px) 0 40px; position: relative; }
-  .emb img { width: min(300px, 60vw); opacity: 0.9; }
-  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  .cols div { display: grid; align-content: start; gap: 8px; font-size: 15px; }
-  .cols a { color: rgba(236, 232, 224, 0.72); transition: color 0.3s; width: fit-content; }
-  .cols a:hover { color: #fff; }
-  .h { font-size: 13px; color: var(--mute-d); margin-bottom: 6px; }
-  .mut { color: var(--mute-d); }
-  .word {
-    font-family: var(--serif); font-size: clamp(80px, 21vw, 330px); line-height: 0.8; letter-spacing: -0.06em;
-    margin: clamp(60px, 9vw, 120px) 0 30px; text-align: center;
-    background: linear-gradient(180deg, rgba(236, 232, 224, 0.2), rgba(236, 232, 224, 0.02)); -webkit-background-clip: text; background-clip: text; color: transparent;
-    position: relative;
-  }
-  .base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--mute-d); border-top: 1px solid var(--line-d); padding-top: 22px; position: relative; }
-  @media (max-width: 960px) { .top { grid-template-columns: 1fr; } }
-  @media (max-width: 620px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cta-band { background: var(--green); color: #dfe8da; }
+  .cb { display: flex; justify-content: space-between; align-items: center; gap: 24px 40px; flex-wrap: wrap; padding-block: 48px; }
+  .cb h2 { color: #fff; font-size: clamp(28px, 3vw, 38px); }
+  .cb p { margin-top: 8px; max-width: 56ch; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+  .foot { background: #1d2a1b; color: #c3ccbe; font-size: 15px; }
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-block: 64px 48px; }
+  .cols > div { display: grid; align-content: start; gap: 8px; }
+  .about { color: #eef2ea; }
+  .about p { color: #c3ccbe; max-width: 36ch; margin-top: 12px; }
+  .cols a { width: fit-content; }
+  .cols a:hover { color: #fff; text-decoration: underline; }
+  .h { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; margin-bottom: 6px; }
+  .base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-block: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 13.5px; color: #9aa596; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
 </style>

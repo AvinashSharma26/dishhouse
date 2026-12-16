@@ -5,37 +5,40 @@ import { photo } from '../lib/site.js';
 
 const values = [
   { t: 'Service comes first', d: 'Everything we make is judged in a working kitchen: how it stacks, how it survives the dishwasher, how it feels in a server’s hand.' },
-  { t: 'Detail in every piece', d: 'We check rims, feet, glaze and decoration on every batch, because one chipped plate on a guest’s table is one too many.' },
-  { t: 'Made personal', d: 'Your crest, logo or colour can go on almost any shape. We treat custom work as the heart of the business, not an extra.' },
-  { t: 'Here for the reorder', d: 'We keep shapes consistent across production runs, so the plates you buy next year match the ones you bought this year.' },
+  { t: 'Attention to detail', d: 'We check rims, feet, glaze and decoration on every batch, because one chipped plate on a guest’s table is one too many.' },
+  { t: 'Made personal', d: 'Your crest, logo or colour can go on almost any shape. Custom work is at the heart of what we do.' },
+  { t: 'Here for the reorder', d: 'We keep shapes consistent across production runs, so the plates you buy next year match the ones you buy today.' },
 ];
 const serve = ['Hotels & resorts', 'Restaurants & cafés', 'Caterers & banquet halls', 'Clubs & institutions', 'Armed forces messes', 'Corporate gifting', 'Retail & homes'];
 ---
 <Base title="About Dishhouse — Crockery Supplier in India" description="Dishhouse supplies porcelain and stoneware crockery to hotels, restaurants, caterers, institutions and homes in India, with custom logo and crest decoration.">
-  <PageHero crumbs={[{ label: 'About' }]} label="About Dishhouse" image={photo('about')} alt="Table set with white plates and greenery">
-    <Fragment slot="title">We make the <em>quiet hero</em> of the table.</Fragment>
-    <Fragment slot="lead">Dishhouse supplies porcelain and stoneware tableware to hospitality, institutions and homes, from plain white hotelware to hand-finished gold, crested and reactive-glaze pieces.</Fragment>
+  <PageHero crumbs={[{ label: 'About us' }]} image={photo('about')} title="About Dishhouse">
+    <Fragment slot="lead">Porcelain and stoneware tableware for hospitality, institutions and homes, from plain white hotelware to gold-rim, crested and reactive-glaze pieces.</Fragment>
   </PageHero>
 
-  <section class="light band story">
-    <div class="wrap sgrid">
-      <div class="simg ph" data-clip><img src={photo('story')} alt="Potter's workshop with clay and tools" loading="lazy" data-parallax="-8" /></div>
-      <div class="stext">
-        <p class="label" data-reveal>Our story</p>
-        <h2 data-split>Built around the <em>people who serve.</em></h2>
-        <p class="lead" data-reveal>Dishhouse began with a simple idea: tableware for professional kitchens should be as carefully designed as the food on it. We listened to chefs, banquet managers and hotel buyers, and built a range around what they actually need: strength, consistency, and pieces that look good on the hundredth service as well as the first.</p>
-        <p class="lead" data-reveal>Today our collections cover everything from everyday hotelware to exclusive decorated ranges, stoneware with reactive glazes, crested crockery for messes and clubs, and boxed sets for gifting.</p>
+  <section class="sec">
+    <div class="wrap two">
+      <div data-reveal>
+        <span class="eyebrow">Our story</span>
+        <h2>Built around the people who serve</h2>
+        <hr class="rule" />
+        <p class="lead" style="margin-top:22px">Dishhouse began with a simple idea: tableware for professional kitchens should be as carefully made as the food served on it. We listened to chefs, banquet managers and hotel buyers, and built our range around what they need: strength, consistency, and pieces that look as good on the hundredth service as on the first.</p>
+        <p class="lead" style="margin-top:14px">Today our collections cover everyday hotelware, decorated ranges, stoneware with reactive glazes, crested crockery for messes and clubs, and boxed sets for gifting.</p>
       </div>
+      <div class="ph" data-reveal><img src={photo('story')} alt="Pottery workshop with clay and tools" loading="lazy" /></div>
     </div>
   </section>
 
-  <section class="band vals">
+  <section class="sec bg-cream">
     <div class="wrap">
-      <h2 data-split>What we <em>stand on.</em></h2>
-      <div class="vgrid" data-stagger>
-        {values.map((v, i) => (
-          <div class="vcard glass">
-            <span class="vn">{['I', 'II', 'III', 'IV'][i]}</span>
+      <div class="shead center">
+        <span class="eyebrow">Our values</span>
+        <h2>What we stand for</h2>
+        <hr class="rule" />
+      </div>
+      <div class="vgrid">
+        {values.map((v) => (
+          <div class="box v" data-reveal>
             <h3>{v.t}</h3>
             <p>{v.d}</p>
           </div>
@@ -44,44 +47,33 @@ const serve = ['Hotels & resorts', 'Restaurants & cafés', 'Caterers & banquet h
     </div>
   </section>
 
-  <section class="light-2 band who">
-    <div class="wrap wgrid">
-      <div>
-        <p class="label" data-reveal>Who we serve</p>
-        <h2 data-split>From banquet halls to <em>breakfast tables.</em></h2>
+  <section class="sec">
+    <div class="wrap two">
+      <div class="ph" data-reveal><img src={photo('vision')} alt="Rows of handmade ceramic bowls" loading="lazy" /></div>
+      <div data-reveal>
+        <span class="eyebrow">Who we serve</span>
+        <h2>From banquet halls to breakfast tables</h2>
+        <hr class="rule" />
+        <ul class="serve">
+          {serve.map((s) => <li>{s}</li>)}
+        </ul>
+        <p class="lead">Our measure of success is simple: the customer who orders again.</p>
       </div>
-      <ul class="tags" data-stagger>
-        {serve.map((s) => <li class="glass l">{s}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="light band vision">
-    <div class="wrap vis">
-      <div class="ph vimg" data-clip><img src={photo('vision')} alt="Rows of handmade ceramic bowls" loading="lazy" data-parallax="-10" /></div>
-      <blockquote data-split>Our measure of success is simple: the customer who orders again.</blockquote>
-      <p class="lead" data-reveal>That is why we keep improving our shapes, follow what is changing on the table, and pay attention to the small details that make a big difference in service.</p>
     </div>
   </section>
 </Base>
 
 <style>
-  .sgrid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(30px, 6vw, 100px); align-items: center; }
-  .simg { aspect-ratio: 0.9; }
-  .stext { display: grid; gap: 22px; }
-  .vals { background: var(--basalt-2); }
-  .vgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 54px; }
-  .vcard { padding: 30px 26px; display: grid; gap: 12px; align-content: start; }
-  .vn { font-family: var(--serif); font-style: italic; font-size: 34px; color: var(--cobalt-2); margin-bottom: 20px; }
-  .vcard p { color: var(--mute-d); font-size: 15px; }
-  .wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: end; }
-  .wgrid h2 { margin-top: 18px; }
-  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .tags li { padding: 14px 22px; border-radius: 999px; font-family: var(--serif); font-size: clamp(18px, 1.8vw, 24px); }
-  .vis { text-align: center; display: grid; justify-items: center; gap: 30px; position: relative; }
-  .vimg { width: 100%; aspect-ratio: 21 / 9; margin-bottom: 20px; }
-  blockquote { margin: 0; font-family: var(--serif); font-size: clamp(32px, 4.6vw, 64px); line-height: 1.08; letter-spacing: -0.02em; max-width: 20ch; }
-  @media (max-width: 1000px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 800px) { .sgrid, .wgrid { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) { .vgrid { grid-template-columns: 1fr; } }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .ph { border-radius: var(--r); overflow: hidden; aspect-ratio: 5 / 4; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .vgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .v { padding: 28px 24px; display: grid; gap: 10px; align-content: start; border-top: 3px solid var(--green); }
+  .v p { color: var(--mute); font-size: 15px; }
+  .serve { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+  .serve li { padding-left: 26px; position: relative; font-weight: 600; color: var(--ink); }
+  .serve li::before { content: ''; position: absolute; left: 0; top: 7px; width: 14px; height: 8px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); rotate: -45deg; }
+  @media (max-width: 980px) { .vgrid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .vgrid, .serve { grid-template-columns: 1fr; } }
 </style>

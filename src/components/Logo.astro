@@ -1,7 +1,7 @@
 ---
-const { size = 'sm', tone = 'green' } = Astro.props;
+const { tone = 'green' } = Astro.props;
 ---
-<span class:list={['logo', size]}>
+<span class="logo">
   <img src={`/brand/mark-${tone}.webp`} alt="" width="530" height="478" />
   <span class="t">
     <b>Dishhouse</b>
@@ -10,9 +10,9 @@ const { size = 'sm', tone = 'green' } = Astro.props;
 </span>
 <style>
   .logo { display: inline-flex; align-items: center; gap: 12px; }
-  .logo img { width: 52px; height: auto; }
+  .logo img { width: 54px; height: auto; }
   .t { display: grid; line-height: 1; }
-  .t b { font-family: var(--serif); font-weight: 600; font-size: 25px; letter-spacing: 0.005em; }
-  .t small { font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; margin-top: 4px; }
-  @media (max-width: 420px) { .t small { display: none; } .logo img { width: 44px; } }
+  .t b { font-family: var(--serif); font-weight: 600; font-size: 27px; }
+  .t small { font-size: 9.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; margin-top: 5px; }
+  @media (max-width: 400px) { .t small { display: none; } .logo img { width: 44px; } }
 </style>
