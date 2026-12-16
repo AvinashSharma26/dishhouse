@@ -12,12 +12,12 @@ const {
   title,
   description = site.description,
   image = '/og.jpg',
-  imageAlt = 'Dishhouse — Bringing warmth to the table',
+  imageAlt = 'Dish House — Bringing warmth to the table',
   noindex = false,
   schema = [],
 } = Astro.props;
 
-const full = title ? `${title} | Dishhouse` : 'Dishhouse | Ceramic & Stoneware Crockery for Hotels';
+const full = title ? `${title} | Dish House` : 'Dish House | Ceramic & Stoneware Crockery for Hotels';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 
@@ -25,7 +25,7 @@ const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${siteUrl}/#organization`,
-  name: 'Dishhouse',
+  name: 'Dish House',
   url: siteUrl,
   logo: `${siteUrl}/fav-512.png`,
   image: `${siteUrl}/og.jpg`,
@@ -45,7 +45,7 @@ const website = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${siteUrl}/#website`,
-  name: 'Dishhouse',
+  name: 'Dish House',
   url: siteUrl,
   inLanguage: 'en-IN',
   publisher: { '@id': `${siteUrl}/#organization` },
@@ -62,11 +62,11 @@ const ld = [org, website, ...schema];
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <meta name="theme-color" content="#2e4a2f" />
-    <meta name="author" content="Dishhouse" />
+    <meta name="author" content="Dish House" />
     <meta name="geo.region" content="IN" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Dishhouse" />
+    <meta property="og:site_name" content="Dish House" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />

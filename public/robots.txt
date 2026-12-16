@@ -1,4 +1,4 @@
-# Dishhouse — https://dishhouse.in
+# Dish House — https://dishhouse.in
 User-agent: *
 Allow: /
 Disallow: /404/

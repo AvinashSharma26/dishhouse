@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { categories, allItems, cover, photo, wa, site, faqs } from '../lib/site.js';
+import { categories, allItems, cover, photo, wa, site, faqs, catalogue } from '../lib/site.js';
 
-const featured = ['DH-1401', 'DH-802', 'DH-1101', 'DH-1001', 'DH-503', 'DH-911', 'DH-311', 'DH-1403'].map((c) => allItems.find((i) => i.code === c));
+const signature = categories.filter((c) => c.group === 'Signature Collection');
+const featured = ['DHC-104', 'DHC-304', 'DHC-204', 'DHC-401', 'DHC-403', 'DHC-402', 'DHC-101', 'DHC-302'].map((c) => allItems.find((i) => i.code === c));
 const count = (c) => c.series.reduce((n, s) => n + s.items.length, 0);
 
 const why = [
@@ -29,14 +30,14 @@ const schema = [{
 <Base schema={schema}>
   <!-- HERO -->
   <section class="hero">
-    <img class="hbg" src={photo('proc')} alt="Banquet table laid with white ceramic plates" fetchpriority="high" />
+    <img class="hbg" src={photo('hero')} alt="Dish House sage green ceramic dinnerware set on a dining table" fetchpriority="high" />
     <div class="wrap hin">
       <p class="eyebrow">Bringing warmth to the table</p>
       <h1>Ceramic &amp; stoneware crockery for hotels, restaurants and homes</h1>
       <p class="lead">Plates, bowls, platters, cups and custom-decorated tableware, supplied in bulk across India.</p>
       <div class="acts">
         <a href="/collections/" class="btn light">View collections</a>
-        <a href={wa('Hello Dishhouse, I would like a quote for crockery.')} target="_blank" rel="noopener" class="btn ghost-light">Get a quote on WhatsApp</a>
+        <a href={catalogue.pdf} download class="btn ghost-light">Download catalogue</a>
       </div>
     </div>
   </section>
@@ -53,15 +54,41 @@ const schema = [{
     </div>
   </section>
 
+  <!-- SIGNATURE / CATALOGUE -->
+  <section class="sec bg-cream">
+    <div class="wrap">
+      <div class="sighead">
+        <div>
+          <span class="eyebrow">New catalogue</span>
+          <h2>Ceramic tableware collection</h2>
+          <hr class="rule" />
+          <p class="lead" style="margin-top:18px">A curated collection for refined dining: bowls, plates and dinnerware in blue, sage green and speckled stoneware.</p>
+        </div>
+        <div class="sigacts">
+          <a href={catalogue.pdf} download class="btn">Download catalogue (PDF)</a>
+          <a href="/catalogue/" class="btn outline">View catalogue</a>
+        </div>
+      </div>
+      <div class="sig">
+        {signature.map((c) => (
+          <a href={`/collections/${c.slug}/`} class="sc" data-reveal>
+            <div class="spic"><img src={cover(c)} alt={`${c.name} by Dish House`} loading="lazy" /></div>
+            <div class="sm"><h3>{c.name}</h3><p>{c.tagline}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section class="sec">
     <div class="wrap two">
       <div class="ph" data-reveal><img src={photo('intro')} alt="Potter shaping a cup on a wheel" loading="lazy" /></div>
       <div data-reveal>
-        <span class="eyebrow">About Dishhouse</span>
+        <span class="eyebrow">About Dish House</span>
         <h2>Crockery made for real service</h2>
         <hr class="rule" />
-        <p class="lead" style="margin-top:22px">Dishhouse supplies ceramic and stoneware tableware to hotels, restaurants, caterers, institutions and homes. Our pieces are designed for busy kitchens: strong rims, stable feet, shapes that stack and glazes that stay bright wash after wash.</p>
+        <p class="lead" style="margin-top:22px">Dish House supplies ceramic and stoneware tableware to hotels, restaurants, caterers, institutions and homes. Our pieces are designed for busy kitchens: strong rims, stable feet, shapes that stack and glazes that stay bright wash after wash.</p>
         <p class="lead" style="margin-top:14px">Choose from our ready collections, or send us your logo or crest and we will make it your own.</p>
         <a href="/about/" class="btn outline" style="margin-top:28px">More about us</a>
       </div>
@@ -69,7 +96,7 @@ const schema = [{
   </section>
 
   <!-- COLLECTIONS -->
-  <section class="sec bg-cream">
+  <section class="sec">
     <div class="wrap">
       <div class="shead center">
         <span class="eyebrow">Our range</span>
@@ -92,7 +119,7 @@ const schema = [{
   </section>
 
   <!-- MATERIALS -->
-  <section class="sec">
+  <section class="sec bg-cream">
     <div class="wrap">
       <div class="shead center">
         <span class="eyebrow">Materials</span>
@@ -117,7 +144,7 @@ const schema = [{
   </section>
 
   <!-- PROCESS -->
-  <section class="sec bg-cream">
+  <section class="sec">
     <div class="wrap">
       <div class="shead center">
         <span class="eyebrow">Custom & bulk orders</span>
@@ -137,12 +164,12 @@ const schema = [{
   </section>
 
   <!-- FEATURED -->
-  <section class="sec">
+  <section class="sec bg-cream">
     <div class="wrap">
       <div class="fhead">
         <div>
-          <span class="eyebrow">Popular products</span>
-          <h2>Customer favourites</h2>
+          <span class="eyebrow">From the catalogue</span>
+          <h2>Featured products</h2>
         </div>
         <a href="/collections/" class="link">See all products →</a>
       </div>
@@ -153,7 +180,7 @@ const schema = [{
   </section>
 
   <!-- FAQ -->
-  <section class="sec bg-cream" id="faq">
+  <section class="sec" id="faq">
     <div class="wrap faq">
       <div>
         <span class="eyebrow">FAQ</span>
@@ -225,6 +252,19 @@ const schema = [{
   @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
 
+  .sighead { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .sigacts { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sig { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .sc { background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; transition: box-shadow 0.25s; }
+  .sc:hover { box-shadow: var(--shadow); }
+  .spic { aspect-ratio: 1; overflow: hidden; }
+  .spic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .sc:hover .spic img { transform: scale(1.04); }
+  .sm { padding: 14px 16px 16px; }
+  .sm p { font-size: 14px; color: var(--mute); }
+  .sc:hover h3 { color: var(--green); }
+  @media (max-width: 960px) { .sig { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .sig { gap: 12px; } .sm p { display: none; } .sm h3 { font-size: 19px; } }
   .fhead { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; }
 
   .faq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 6vw, 80px); align-items: start; }

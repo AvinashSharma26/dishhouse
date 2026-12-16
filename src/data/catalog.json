@@ -1,29 +1,269 @@
 {
   "categories": [
     {
+      "slug": "blue-ceramic-dinnerware",
+      "name": "Blue Ceramic Dinnerware",
+      "group": "Signature Collection",
+      "tagline": "Deep blue-teal glaze with hand-turned rings.",
+      "intro": "A rich blue-teal reactive glaze over ridged, hand-turned shapes. Dinner plates, quarter plates and bowls that work together as a complete place setting for hotels, restaurants and homes.",
+      "series": [
+        {
+          "name": "Blue Teal Ceramic Tableware",
+          "note": "Ridged plates and bowls in a deep reactive blue.",
+          "items": [
+            {
+              "code": "DHC-101",
+              "name": "Blue Ridged Dinner Plate",
+              "size": "Sizes on request"
+            },
+            {
+              "code": "DHC-102",
+              "name": "Blue Ridged Quarter Plate",
+              "size": "Sizes on request"
+            },
+            {
+              "code": "DHC-103",
+              "name": "Blue Ceramic Bowl",
+              "size": "Sizes on request"
+            },
+            {
+              "code": "DHC-104",
+              "name": "Blue Teal Dinner Set",
+              "size": "Dinner plate, quarter plate & bowl"
+            },
+            {
+              "code": "DHC-105",
+              "name": "Blue Plate & Bowl Set",
+              "size": "Plate & bowl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "earthy-speckled-stoneware",
+      "name": "Earthy Speckled Stoneware",
+      "group": "Signature Collection",
+      "tagline": "Raw clay outside, speckled cream inside.",
+      "intro": "Warm, natural stoneware with an unglazed sandy exterior and a speckled cream glaze. Spiral-ridged plates and deep bowls bring a relaxed, handmade feel to cafés, resorts and home tables.",
+      "series": [
+        {
+          "name": "Rustic Speckled Ceramic Tableware",
+          "note": "Sandy clay and speckled cream glaze.",
+          "items": [
+            {
+              "code": "DHC-201",
+              "name": "Speckled Stoneware Bowl",
+              "size": "Sizes on request"
+            },
+            {
+              "code": "DHC-202",
+              "name": "Speckled Spiral Dinner Plate",
+              "size": "Sizes on request"
+            },
+            {
+              "code": "DHC-203",
+              "name": "Speckled Spiral Quarter Plate",
+              "size": "Sizes on request"
+            },
+            {
+              "code": "DHC-204",
+              "name": "Rustic Speckled Dinner Set",
+              "size": "Dinner plate, quarter plate & bowl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sage-green-dinnerware",
+      "name": "Sage Green Dinnerware",
+      "group": "Signature Collection",
+      "tagline": "Soft sage glaze with golden ridged rims.",
+      "intro": "A calm sage-green glaze that breaks to a warm gold along each ridge. Plates and bowls that pair beautifully with natural wood, linen and fresh greens.",
+      "series": [
+        {
+          "name": "Sage Green Ridged Dinnerware",
+          "note": "Ridged plates and bowls in sage green.",
+          "items": [
+            {
+              "code": "DHC-301",
+              "name": "Sage Green Dinner Plate",
+              "size": "Sizes on request"
+            },
+            {
+              "code": "DHC-302",
+              "name": "Sage Green Ceramic Bowl",
+              "size": "Sizes on request"
+            },
+            {
+              "code": "DHC-303",
+              "name": "Sage Green Plate & Bowl Set",
+              "size": "Plate & bowl"
+            },
+            {
+              "code": "DHC-304",
+              "name": "Sage Green Ridged Dinnerware Set",
+              "size": "Dinner plate, quarter plate & bowl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bowls-and-serving",
+      "name": "Bowls & Serving",
+      "group": "Signature Collection",
+      "tagline": "Statement bowls for pasta, soups and salads.",
+      "intro": "Wide-rimmed ceramic bowls with hand-applied detail: a brushed spiral, a speckled reactive glaze and a cobalt teardrop rim. Made for plating pasta, soups, salads and signature dishes.",
+      "series": [
+        {
+          "name": "Signature Bowls",
+          "note": "Wide-rim bowls with hand-finished detail.",
+          "items": [
+            {
+              "code": "DHC-401",
+              "name": "Handcrafted Spiral Ceramic Bowl",
+              "size": "Sizes on request"
+            },
+            {
+              "code": "DHC-402",
+              "name": "Rustic Speckled Ceramic Bowl",
+              "size": "Sizes on request"
+            },
+            {
+              "code": "DHC-403",
+              "name": "Cobalt Teardrop-Rim Bowl",
+              "size": "Sizes on request"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "plates",
       "name": "Plates",
       "group": "Ceramic Hotelware",
       "tagline": "The quiet foundation of every table.",
       "intro": "From charger to tea plate, our plates are pressed from high-alumina ceramic with a reinforced rim, so the edge that takes the most knocks in a busy kitchen is also the strongest part of the piece.",
       "series": [
-        { "name": "Coupe Series", "note": "Rimless, modern, plating-first.", "items": [
-          { "code": "DH-101", "name": "Coupe Dinner Plate", "size": "Ø 27 cm", "r": { "type": "coupe", "glaze": "#F4F1EA" } },
-          { "code": "DH-102", "name": "Coupe Main Plate", "size": "Ø 25 cm", "r": { "type": "coupe", "glaze": "#F4F1EA" } },
-          { "code": "DH-103", "name": "Coupe Dessert Plate", "size": "Ø 22 cm", "r": { "type": "coupe", "glaze": "#F4F1EA" } },
-          { "code": "DH-104", "name": "Coupe Side Plate", "size": "Ø 20 cm", "r": { "type": "coupe", "glaze": "#F4F1EA" } },
-          { "code": "DH-105", "name": "Coupe Tea Plate", "size": "Ø 17 cm", "r": { "type": "coupe", "glaze": "#F4F1EA" } }
-        ]},
-        { "name": "Classic Rim Series", "note": "A broad rim that frames the food.", "items": [
-          { "code": "DH-111", "name": "Rim Charger", "size": "Ø 31 cm", "r": { "type": "rim", "glaze": "#F6F3EC" } },
-          { "code": "DH-112", "name": "Rim Dinner Plate", "size": "Ø 27 cm", "r": { "type": "rim", "glaze": "#F6F3EC" } },
-          { "code": "DH-113", "name": "Rim Dessert Plate", "size": "Ø 23 cm", "r": { "type": "rim", "glaze": "#F6F3EC" } },
-          { "code": "DH-114", "name": "Rim Quarter Plate", "size": "Ø 19 cm", "r": { "type": "rim", "glaze": "#F6F3EC" } }
-        ]},
-        { "name": "Deep Series", "note": "For pasta, risotto and soups.", "items": [
-          { "code": "DH-121", "name": "Deep Pasta Plate", "size": "Ø 27 cm", "r": { "type": "deep", "glaze": "#F3EFE6" } },
-          { "code": "DH-122", "name": "Deep Soup Plate", "size": "Ø 23 cm", "r": { "type": "deep", "glaze": "#F3EFE6" } }
-        ]}
+        {
+          "name": "Coupe Series",
+          "note": "Rimless, modern, plating-first.",
+          "items": [
+            {
+              "code": "DH-101",
+              "name": "Coupe Dinner Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-102",
+              "name": "Coupe Main Plate",
+              "size": "Ø 25 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-103",
+              "name": "Coupe Dessert Plate",
+              "size": "Ø 22 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-104",
+              "name": "Coupe Side Plate",
+              "size": "Ø 20 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-105",
+              "name": "Coupe Tea Plate",
+              "size": "Ø 17 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#F4F1EA"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Classic Rim Series",
+          "note": "A broad rim that frames the food.",
+          "items": [
+            {
+              "code": "DH-111",
+              "name": "Rim Charger",
+              "size": "Ø 31 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F6F3EC"
+              }
+            },
+            {
+              "code": "DH-112",
+              "name": "Rim Dinner Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F6F3EC"
+              }
+            },
+            {
+              "code": "DH-113",
+              "name": "Rim Dessert Plate",
+              "size": "Ø 23 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F6F3EC"
+              }
+            },
+            {
+              "code": "DH-114",
+              "name": "Rim Quarter Plate",
+              "size": "Ø 19 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F6F3EC"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deep Series",
+          "note": "For pasta, risotto and soups.",
+          "items": [
+            {
+              "code": "DH-121",
+              "name": "Deep Pasta Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "deep",
+                "glaze": "#F3EFE6"
+              }
+            },
+            {
+              "code": "DH-122",
+              "name": "Deep Soup Plate",
+              "size": "Ø 23 cm",
+              "r": {
+                "type": "deep",
+                "glaze": "#F3EFE6"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -33,20 +273,97 @@
       "tagline": "Made for sharing, built for buffets.",
       "intro": "Oval, rectangular and round platters in sizes that work on a buffet line, a banquet table or a family dinner. Each one stacks flat and cleans easily.",
       "series": [
-        { "name": "Oval Platters", "note": "", "items": [
-          { "code": "DH-201", "name": "Oval Platter", "size": "36 × 25 cm", "r": { "type": "oval", "glaze": "#F4F1EA" } },
-          { "code": "DH-202", "name": "Oval Platter", "size": "31 × 22 cm", "r": { "type": "oval", "glaze": "#F4F1EA" } },
-          { "code": "DH-203", "name": "Oval Platter", "size": "26 × 18 cm", "r": { "type": "oval", "glaze": "#F4F1EA" } }
-        ]},
-        { "name": "Rectangular Platters", "note": "", "items": [
-          { "code": "DH-211", "name": "Rectangular Platter", "size": "35 × 22 cm", "r": { "type": "rect", "glaze": "#F4F1EA" } },
-          { "code": "DH-212", "name": "Rectangular Platter", "size": "28 × 18 cm", "r": { "type": "rect", "glaze": "#F4F1EA" } },
-          { "code": "DH-213", "name": "Sushi Tray", "size": "30 × 12 cm", "r": { "type": "rect", "glaze": "#F4F1EA", "long": true } }
-        ]},
-        { "name": "Round Platters", "note": "", "items": [
-          { "code": "DH-221", "name": "Round Platter", "size": "Ø 33 cm", "r": { "type": "rim", "glaze": "#F4F1EA" } },
-          { "code": "DH-222", "name": "Round Platter", "size": "Ø 29 cm", "r": { "type": "rim", "glaze": "#F4F1EA" } }
-        ]}
+        {
+          "name": "Oval Platters",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-201",
+              "name": "Oval Platter",
+              "size": "36 × 25 cm",
+              "r": {
+                "type": "oval",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-202",
+              "name": "Oval Platter",
+              "size": "31 × 22 cm",
+              "r": {
+                "type": "oval",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-203",
+              "name": "Oval Platter",
+              "size": "26 × 18 cm",
+              "r": {
+                "type": "oval",
+                "glaze": "#F4F1EA"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rectangular Platters",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-211",
+              "name": "Rectangular Platter",
+              "size": "35 × 22 cm",
+              "r": {
+                "type": "rect",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-212",
+              "name": "Rectangular Platter",
+              "size": "28 × 18 cm",
+              "r": {
+                "type": "rect",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-213",
+              "name": "Sushi Tray",
+              "size": "30 × 12 cm",
+              "r": {
+                "type": "rect",
+                "glaze": "#F4F1EA",
+                "long": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "Round Platters",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-221",
+              "name": "Round Platter",
+              "size": "Ø 33 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-222",
+              "name": "Round Platter",
+              "size": "Ø 29 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F4F1EA"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -56,17 +373,81 @@
       "tagline": "Every size, from dip to dal.",
       "intro": "Individual bowls for every course. Straight walls and stable feet mean they nest neatly on a shelf and sit firmly on a tray.",
       "series": [
-        { "name": "Round Bowls", "note": "", "items": [
-          { "code": "DH-301", "name": "Rice Bowl", "size": "Ø 14 cm · 450 ml", "r": { "type": "bowl", "glaze": "#F4F1EA" } },
-          { "code": "DH-302", "name": "Soup Bowl", "size": "Ø 12 cm · 350 ml", "r": { "type": "bowl", "glaze": "#F4F1EA" } },
-          { "code": "DH-303", "name": "Katori", "size": "Ø 9 cm · 150 ml", "r": { "type": "bowl", "glaze": "#F4F1EA" } },
-          { "code": "DH-304", "name": "Dip Bowl", "size": "Ø 7 cm · 60 ml", "r": { "type": "bowl", "glaze": "#F4F1EA" } }
-        ]},
-        { "name": "Handled & Specialty", "note": "", "items": [
-          { "code": "DH-311", "name": "Handi Bowl", "size": "Ø 13 cm · 400 ml", "r": { "type": "handi", "glaze": "#F4F1EA" } },
-          { "code": "DH-312", "name": "Ramekin", "size": "Ø 9 cm · 180 ml", "r": { "type": "ramekin", "glaze": "#F4F1EA" } },
-          { "code": "DH-313", "name": "Square Bowl", "size": "12 × 12 cm", "r": { "type": "square", "glaze": "#F4F1EA" } }
-        ]}
+        {
+          "name": "Round Bowls",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-301",
+              "name": "Rice Bowl",
+              "size": "Ø 14 cm · 450 ml",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-302",
+              "name": "Soup Bowl",
+              "size": "Ø 12 cm · 350 ml",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-303",
+              "name": "Katori",
+              "size": "Ø 9 cm · 150 ml",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-304",
+              "name": "Dip Bowl",
+              "size": "Ø 7 cm · 60 ml",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F4F1EA"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Handled & Specialty",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-311",
+              "name": "Handi Bowl",
+              "size": "Ø 13 cm · 400 ml",
+              "r": {
+                "type": "handi",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-312",
+              "name": "Ramekin",
+              "size": "Ø 9 cm · 180 ml",
+              "r": {
+                "type": "ramekin",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-313",
+              "name": "Square Bowl",
+              "size": "12 × 12 cm",
+              "r": {
+                "type": "square",
+                "glaze": "#F4F1EA"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -76,14 +457,67 @@
       "tagline": "The centre of the table.",
       "intro": "Generous serving bowls for curries, salads and pasta, with a wide lip that is easy to hold and a weight that feels reassuring.",
       "series": [
-        { "name": "Serving Collection", "note": "", "items": [
-          { "code": "DH-401", "name": "Salad Bowl", "size": "Ø 25 cm · 2.2 L", "r": { "type": "bowl", "glaze": "#F4F1EA" } },
-          { "code": "DH-402", "name": "Serving Bowl", "size": "Ø 21 cm · 1.4 L", "r": { "type": "bowl", "glaze": "#F4F1EA" } },
-          { "code": "DH-403", "name": "Serving Bowl", "size": "Ø 18 cm · 900 ml", "r": { "type": "bowl", "glaze": "#F4F1EA" } },
-          { "code": "DH-404", "name": "Oval Serving Dish", "size": "26 × 18 cm", "r": { "type": "oval", "glaze": "#F4F1EA", "deep": true } },
-          { "code": "DH-405", "name": "Handi Server", "size": "Ø 18 cm · 1 L", "r": { "type": "handi", "glaze": "#F4F1EA" } },
-          { "code": "DH-406", "name": "Casserole with Lid", "size": "Ø 20 cm · 1.6 L", "r": { "type": "pot", "glaze": "#F4F1EA" } }
-        ]}
+        {
+          "name": "Serving Collection",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-401",
+              "name": "Salad Bowl",
+              "size": "Ø 25 cm · 2.2 L",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-402",
+              "name": "Serving Bowl",
+              "size": "Ø 21 cm · 1.4 L",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-403",
+              "name": "Serving Bowl",
+              "size": "Ø 18 cm · 900 ml",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-404",
+              "name": "Oval Serving Dish",
+              "size": "26 × 18 cm",
+              "r": {
+                "type": "oval",
+                "glaze": "#F4F1EA",
+                "deep": true
+              }
+            },
+            {
+              "code": "DH-405",
+              "name": "Handi Server",
+              "size": "Ø 18 cm · 1 L",
+              "r": {
+                "type": "handi",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-406",
+              "name": "Casserole with Lid",
+              "size": "Ø 20 cm · 1.6 L",
+              "r": {
+                "type": "pot",
+                "glaze": "#F4F1EA"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -93,18 +527,91 @@
       "tagline": "From espresso to chai.",
       "intro": "Cups, mugs and saucers sized for every kind of hot drink, with handles shaped for a comfortable grip and saucers that fit across the range.",
       "series": [
-        { "name": "Cups & Mugs", "note": "", "items": [
-          { "code": "DH-501", "name": "Espresso Cup & Saucer", "size": "90 ml", "r": { "type": "cup", "glaze": "#F4F1EA" } },
-          { "code": "DH-502", "name": "Tea Cup & Saucer", "size": "200 ml", "r": { "type": "cup", "glaze": "#F4F1EA" } },
-          { "code": "DH-503", "name": "Cappuccino Cup & Saucer", "size": "250 ml", "r": { "type": "cup", "glaze": "#F4F1EA" } },
-          { "code": "DH-504", "name": "Classic Mug", "size": "320 ml", "r": { "type": "mug", "glaze": "#F4F1EA" } },
-          { "code": "DH-505", "name": "Chai Kulhad Cup", "size": "150 ml", "r": { "type": "mug", "glaze": "#F4F1EA" } }
-        ]},
-        { "name": "Tea Service", "note": "", "items": [
-          { "code": "DH-511", "name": "Tea Pot", "size": "800 ml", "r": { "type": "pot", "glaze": "#F4F1EA", "spout": true } },
-          { "code": "DH-512", "name": "Milk Jug", "size": "250 ml", "r": { "type": "mug", "glaze": "#F4F1EA" } },
-          { "code": "DH-513", "name": "Sugar Pot", "size": "200 ml", "r": { "type": "pot", "glaze": "#F4F1EA" } }
-        ]}
+        {
+          "name": "Cups & Mugs",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-501",
+              "name": "Espresso Cup & Saucer",
+              "size": "90 ml",
+              "r": {
+                "type": "cup",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-502",
+              "name": "Tea Cup & Saucer",
+              "size": "200 ml",
+              "r": {
+                "type": "cup",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-503",
+              "name": "Cappuccino Cup & Saucer",
+              "size": "250 ml",
+              "r": {
+                "type": "cup",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-504",
+              "name": "Classic Mug",
+              "size": "320 ml",
+              "r": {
+                "type": "mug",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-505",
+              "name": "Chai Kulhad Cup",
+              "size": "150 ml",
+              "r": {
+                "type": "mug",
+                "glaze": "#F4F1EA"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tea Service",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-511",
+              "name": "Tea Pot",
+              "size": "800 ml",
+              "r": {
+                "type": "pot",
+                "glaze": "#F4F1EA",
+                "spout": true
+              }
+            },
+            {
+              "code": "DH-512",
+              "name": "Milk Jug",
+              "size": "250 ml",
+              "r": {
+                "type": "mug",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-513",
+              "name": "Sugar Pot",
+              "size": "200 ml",
+              "r": {
+                "type": "pot",
+                "glaze": "#F4F1EA"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -114,14 +621,68 @@
       "tagline": "The small pieces that finish a table.",
       "intro": "Condiment sets, butter dishes, spoon rests and table accessories, all made to match the rest of the range.",
       "series": [
-        { "name": "Table Accessories", "note": "", "items": [
-          { "code": "DH-601", "name": "Salt & Pepper Set", "size": "H 8 cm", "r": { "type": "shaker", "glaze": "#F4F1EA" } },
-          { "code": "DH-602", "name": "Butter Dish", "size": "Ø 10 cm", "r": { "type": "ramekin", "glaze": "#F4F1EA" } },
-          { "code": "DH-603", "name": "Spoon Rest", "size": "12 × 6 cm", "r": { "type": "oval", "glaze": "#F4F1EA", "small": true } },
-          { "code": "DH-604", "name": "Sauce Boat", "size": "200 ml", "r": { "type": "oval", "glaze": "#F4F1EA", "deep": true } },
-          { "code": "DH-605", "name": "Toothpick Holder", "size": "H 6 cm", "r": { "type": "shaker", "glaze": "#F4F1EA" } },
-          { "code": "DH-606", "name": "Three-Section Dish", "size": "24 cm", "r": { "type": "divided", "glaze": "#F4F1EA" } }
-        ]}
+        {
+          "name": "Table Accessories",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-601",
+              "name": "Salt & Pepper Set",
+              "size": "H 8 cm",
+              "r": {
+                "type": "shaker",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-602",
+              "name": "Butter Dish",
+              "size": "Ø 10 cm",
+              "r": {
+                "type": "ramekin",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-603",
+              "name": "Spoon Rest",
+              "size": "12 × 6 cm",
+              "r": {
+                "type": "oval",
+                "glaze": "#F4F1EA",
+                "small": true
+              }
+            },
+            {
+              "code": "DH-604",
+              "name": "Sauce Boat",
+              "size": "200 ml",
+              "r": {
+                "type": "oval",
+                "glaze": "#F4F1EA",
+                "deep": true
+              }
+            },
+            {
+              "code": "DH-605",
+              "name": "Toothpick Holder",
+              "size": "H 6 cm",
+              "r": {
+                "type": "shaker",
+                "glaze": "#F4F1EA"
+              }
+            },
+            {
+              "code": "DH-606",
+              "name": "Three-Section Dish",
+              "size": "24 cm",
+              "r": {
+                "type": "divided",
+                "glaze": "#F4F1EA"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -131,13 +692,62 @@
       "tagline": "Texture pressed into the ceramic itself.",
       "intro": "Embossed patterns formed in the mould, so the decoration is part of the plate rather than printed on top. White on white, subtle in daylight and dramatic under warm light.",
       "series": [
-        { "name": "Embossed Collection", "note": "", "items": [
-          { "code": "DH-701", "name": "Ripple Dinner Plate", "size": "Ø 27 cm", "r": { "type": "rim", "glaze": "#F6F3EC", "deco": "ripple" } },
-          { "code": "DH-702", "name": "Ripple Side Plate", "size": "Ø 20 cm", "r": { "type": "rim", "glaze": "#F6F3EC", "deco": "ripple" } },
-          { "code": "DH-703", "name": "Petal Plate", "size": "Ø 25 cm", "r": { "type": "rim", "glaze": "#F6F3EC", "deco": "petal" } },
-          { "code": "DH-704", "name": "Petal Bowl", "size": "Ø 15 cm", "r": { "type": "bowl", "glaze": "#F6F3EC", "deco": "petal" } },
-          { "code": "DH-705", "name": "Lattice Platter", "size": "30 × 21 cm", "r": { "type": "oval", "glaze": "#F6F3EC", "deco": "lattice" } }
-        ]}
+        {
+          "name": "Embossed Collection",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-701",
+              "name": "Ripple Dinner Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F6F3EC",
+                "deco": "ripple"
+              }
+            },
+            {
+              "code": "DH-702",
+              "name": "Ripple Side Plate",
+              "size": "Ø 20 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F6F3EC",
+                "deco": "ripple"
+              }
+            },
+            {
+              "code": "DH-703",
+              "name": "Petal Plate",
+              "size": "Ø 25 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F6F3EC",
+                "deco": "petal"
+              }
+            },
+            {
+              "code": "DH-704",
+              "name": "Petal Bowl",
+              "size": "Ø 15 cm",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F6F3EC",
+                "deco": "petal"
+              }
+            },
+            {
+              "code": "DH-705",
+              "name": "Lattice Platter",
+              "size": "30 × 21 cm",
+              "r": {
+                "type": "oval",
+                "glaze": "#F6F3EC",
+                "deco": "lattice"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -147,17 +757,88 @@
       "tagline": "Precious-metal lines, fired on.",
       "intro": "Real gold and platinum bands, applied by hand and fired into the glaze. Made for weddings, fine dining and the occasions that call for something special.",
       "series": [
-        { "name": "Gold", "note": "", "items": [
-          { "code": "DH-801", "name": "Gold Line Dinner Plate", "size": "Ø 27 cm", "r": { "type": "rim", "glaze": "#F8F5EE", "deco": "gold" } },
-          { "code": "DH-802", "name": "Gold Double Band Plate", "size": "Ø 25 cm", "r": { "type": "rim", "glaze": "#F8F5EE", "deco": "gold2" } },
-          { "code": "DH-803", "name": "Gold Rim Bowl", "size": "Ø 15 cm", "r": { "type": "bowl", "glaze": "#F8F5EE", "deco": "gold" } },
-          { "code": "DH-804", "name": "Gold Tea Cup & Saucer", "size": "200 ml", "r": { "type": "cup", "glaze": "#F8F5EE", "deco": "gold" } }
-        ]},
-        { "name": "Platinum", "note": "", "items": [
-          { "code": "DH-811", "name": "Platinum Line Plate", "size": "Ø 27 cm", "r": { "type": "rim", "glaze": "#F8F5EE", "deco": "platinum" } },
-          { "code": "DH-812", "name": "Platinum Coupe Plate", "size": "Ø 25 cm", "r": { "type": "coupe", "glaze": "#F8F5EE", "deco": "platinum" } },
-          { "code": "DH-813", "name": "Platinum Bowl", "size": "Ø 15 cm", "r": { "type": "bowl", "glaze": "#F8F5EE", "deco": "platinum" } }
-        ]}
+        {
+          "name": "Gold",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-801",
+              "name": "Gold Line Dinner Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F8F5EE",
+                "deco": "gold"
+              }
+            },
+            {
+              "code": "DH-802",
+              "name": "Gold Double Band Plate",
+              "size": "Ø 25 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F8F5EE",
+                "deco": "gold2"
+              }
+            },
+            {
+              "code": "DH-803",
+              "name": "Gold Rim Bowl",
+              "size": "Ø 15 cm",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F8F5EE",
+                "deco": "gold"
+              }
+            },
+            {
+              "code": "DH-804",
+              "name": "Gold Tea Cup & Saucer",
+              "size": "200 ml",
+              "r": {
+                "type": "cup",
+                "glaze": "#F8F5EE",
+                "deco": "gold"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Platinum",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-811",
+              "name": "Platinum Line Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F8F5EE",
+                "deco": "platinum"
+              }
+            },
+            {
+              "code": "DH-812",
+              "name": "Platinum Coupe Plate",
+              "size": "Ø 25 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#F8F5EE",
+                "deco": "platinum"
+              }
+            },
+            {
+              "code": "DH-813",
+              "name": "Platinum Bowl",
+              "size": "Ø 15 cm",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F8F5EE",
+                "deco": "platinum"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -167,17 +848,91 @@
       "tagline": "Bands and glazes with personality.",
       "intro": "Coloured bands and fully glazed pieces in a palette chosen to work with food rather than compete with it.",
       "series": [
-        { "name": "Banded", "note": "", "items": [
-          { "code": "DH-901", "name": "Indigo Band Plate", "size": "Ø 27 cm", "r": { "type": "rim", "glaze": "#F6F3EC", "deco": "band", "color": "#2E4A7A" } },
-          { "code": "DH-902", "name": "Terracotta Band Plate", "size": "Ø 27 cm", "r": { "type": "rim", "glaze": "#F6F3EC", "deco": "band", "color": "#B4532A" } },
-          { "code": "DH-903", "name": "Sage Band Bowl", "size": "Ø 15 cm", "r": { "type": "bowl", "glaze": "#F6F3EC", "deco": "band", "color": "#6F8A6A" } }
-        ]},
-        { "name": "Full Glaze", "note": "", "items": [
-          { "code": "DH-911", "name": "Ocean Glaze Plate", "size": "Ø 26 cm", "r": { "type": "coupe", "glaze": "#3D6E7D", "speckle": 0.3 } },
-          { "code": "DH-912", "name": "Mustard Glaze Bowl", "size": "Ø 14 cm", "r": { "type": "bowl", "glaze": "#C8963A", "speckle": 0.3 } },
-          { "code": "DH-913", "name": "Blush Glaze Plate", "size": "Ø 22 cm", "r": { "type": "coupe", "glaze": "#D9A79A", "speckle": 0.3 } },
-          { "code": "DH-914", "name": "Charcoal Glaze Mug", "size": "320 ml", "r": { "type": "mug", "glaze": "#2F2D2B", "speckle": 0.4 } }
-        ]}
+        {
+          "name": "Banded",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-901",
+              "name": "Indigo Band Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F6F3EC",
+                "deco": "band",
+                "color": "#2E4A7A"
+              }
+            },
+            {
+              "code": "DH-902",
+              "name": "Terracotta Band Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F6F3EC",
+                "deco": "band",
+                "color": "#B4532A"
+              }
+            },
+            {
+              "code": "DH-903",
+              "name": "Sage Band Bowl",
+              "size": "Ø 15 cm",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F6F3EC",
+                "deco": "band",
+                "color": "#6F8A6A"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Full Glaze",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-911",
+              "name": "Ocean Glaze Plate",
+              "size": "Ø 26 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#3D6E7D",
+                "speckle": 0.3
+              }
+            },
+            {
+              "code": "DH-912",
+              "name": "Mustard Glaze Bowl",
+              "size": "Ø 14 cm",
+              "r": {
+                "type": "bowl",
+                "glaze": "#C8963A",
+                "speckle": 0.3
+              }
+            },
+            {
+              "code": "DH-913",
+              "name": "Blush Glaze Plate",
+              "size": "Ø 22 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#D9A79A",
+                "speckle": 0.3
+              }
+            },
+            {
+              "code": "DH-914",
+              "name": "Charcoal Glaze Mug",
+              "size": "320 ml",
+              "r": {
+                "type": "mug",
+                "glaze": "#2F2D2B",
+                "speckle": 0.4
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -187,13 +942,62 @@
       "tagline": "Leaves, stone and water, at the table.",
       "intro": "Organic shapes and botanical decoration that bring a little of the outdoors to the table. Popular with resorts, cafés and garden restaurants.",
       "series": [
-        { "name": "Botanica", "note": "", "items": [
-          { "code": "DH-1001", "name": "Leaf Platter", "size": "32 × 18 cm", "r": { "type": "leaf", "glaze": "#7E9A72" } },
-          { "code": "DH-1002", "name": "Fern Dinner Plate", "size": "Ø 27 cm", "r": { "type": "rim", "glaze": "#F6F3EC", "deco": "fern" } },
-          { "code": "DH-1003", "name": "Fern Side Plate", "size": "Ø 20 cm", "r": { "type": "coupe", "glaze": "#F6F3EC", "deco": "fern" } },
-          { "code": "DH-1004", "name": "Pebble Bowl", "size": "Ø 14 cm", "r": { "type": "pebble", "glaze": "#BDB3A3", "speckle": 0.6 } },
-          { "code": "DH-1005", "name": "River Stone Plate", "size": "Ø 24 cm", "r": { "type": "pebble", "glaze": "#9AA39C", "speckle": 0.6, "flat": true } }
-        ]}
+        {
+          "name": "Botanica",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-1001",
+              "name": "Leaf Platter",
+              "size": "32 × 18 cm",
+              "r": {
+                "type": "leaf",
+                "glaze": "#7E9A72"
+              }
+            },
+            {
+              "code": "DH-1002",
+              "name": "Fern Dinner Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F6F3EC",
+                "deco": "fern"
+              }
+            },
+            {
+              "code": "DH-1003",
+              "name": "Fern Side Plate",
+              "size": "Ø 20 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#F6F3EC",
+                "deco": "fern"
+              }
+            },
+            {
+              "code": "DH-1004",
+              "name": "Pebble Bowl",
+              "size": "Ø 14 cm",
+              "r": {
+                "type": "pebble",
+                "glaze": "#BDB3A3",
+                "speckle": 0.6
+              }
+            },
+            {
+              "code": "DH-1005",
+              "name": "River Stone Plate",
+              "size": "Ø 24 cm",
+              "r": {
+                "type": "pebble",
+                "glaze": "#9AA39C",
+                "speckle": 0.6,
+                "flat": true
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -203,13 +1007,66 @@
       "tagline": "Limited patterns, made to order.",
       "intro": "Our most detailed decoration, made in small runs. Ideal for signature restaurants and boutique hotels that want a table nobody else has.",
       "series": [
-        { "name": "Signature Patterns", "note": "", "items": [
-          { "code": "DH-1101", "name": "Heritage Blue Plate", "size": "Ø 27 cm", "r": { "type": "rim", "glaze": "#F8F5EE", "deco": "heritage", "color": "#23407A" } },
-          { "code": "DH-1102", "name": "Heritage Blue Bowl", "size": "Ø 15 cm", "r": { "type": "bowl", "glaze": "#F8F5EE", "deco": "heritage", "color": "#23407A" } },
-          { "code": "DH-1103", "name": "Lilac Diamond Plate", "size": "Ø 27 cm", "r": { "type": "rim", "glaze": "#F8F5EE", "deco": "diamond", "color": "#8A74A8" } },
-          { "code": "DH-1104", "name": "Noir Gold Plate", "size": "Ø 27 cm", "r": { "type": "coupe", "glaze": "#1F1D1B", "deco": "gold" } },
-          { "code": "DH-1105", "name": "Emerald Crosshatch Plate", "size": "Ø 25 cm", "r": { "type": "rim", "glaze": "#F8F5EE", "deco": "cross", "color": "#2F6B55" } }
-        ]}
+        {
+          "name": "Signature Patterns",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-1101",
+              "name": "Heritage Blue Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F8F5EE",
+                "deco": "heritage",
+                "color": "#23407A"
+              }
+            },
+            {
+              "code": "DH-1102",
+              "name": "Heritage Blue Bowl",
+              "size": "Ø 15 cm",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F8F5EE",
+                "deco": "heritage",
+                "color": "#23407A"
+              }
+            },
+            {
+              "code": "DH-1103",
+              "name": "Lilac Diamond Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F8F5EE",
+                "deco": "diamond",
+                "color": "#8A74A8"
+              }
+            },
+            {
+              "code": "DH-1104",
+              "name": "Noir Gold Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#1F1D1B",
+                "deco": "gold"
+              }
+            },
+            {
+              "code": "DH-1105",
+              "name": "Emerald Crosshatch Plate",
+              "size": "Ø 25 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F8F5EE",
+                "deco": "cross",
+                "color": "#2F6B55"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -219,12 +1076,55 @@
       "tagline": "Crested crockery for messes and units.",
       "intro": "Custom crested crockery for officers' messes, regimental dining and ceremonial use. Send us your insignia and we will produce it in fired-on colour or gold.",
       "series": [
-        { "name": "Mess Collection", "note": "", "items": [
-          { "code": "DH-1201", "name": "Crested Dinner Plate", "size": "Ø 27 cm", "r": { "type": "rim", "glaze": "#F8F5EE", "deco": "crest", "color": "#7A2E2E" } },
-          { "code": "DH-1202", "name": "Crested Quarter Plate", "size": "Ø 19 cm", "r": { "type": "rim", "glaze": "#F8F5EE", "deco": "crest", "color": "#1F3A5F" } },
-          { "code": "DH-1203", "name": "Crested Bowl", "size": "Ø 15 cm", "r": { "type": "bowl", "glaze": "#F8F5EE", "deco": "crest", "color": "#2F4A2F" } },
-          { "code": "DH-1204", "name": "Crested Cup & Saucer", "size": "200 ml", "r": { "type": "cup", "glaze": "#F8F5EE", "deco": "gold" } }
-        ]}
+        {
+          "name": "Mess Collection",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-1201",
+              "name": "Crested Dinner Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F8F5EE",
+                "deco": "crest",
+                "color": "#7A2E2E"
+              }
+            },
+            {
+              "code": "DH-1202",
+              "name": "Crested Quarter Plate",
+              "size": "Ø 19 cm",
+              "r": {
+                "type": "rim",
+                "glaze": "#F8F5EE",
+                "deco": "crest",
+                "color": "#1F3A5F"
+              }
+            },
+            {
+              "code": "DH-1203",
+              "name": "Crested Bowl",
+              "size": "Ø 15 cm",
+              "r": {
+                "type": "bowl",
+                "glaze": "#F8F5EE",
+                "deco": "crest",
+                "color": "#2F4A2F"
+              }
+            },
+            {
+              "code": "DH-1204",
+              "name": "Crested Cup & Saucer",
+              "size": "200 ml",
+              "r": {
+                "type": "cup",
+                "glaze": "#F8F5EE",
+                "deco": "gold"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -234,13 +1134,65 @@
       "tagline": "Ready to gift, made to keep.",
       "intro": "Boxed dinner sets, tea sets and gift packs for homes, corporate gifting and festive occasions.",
       "series": [
-        { "name": "Sets", "note": "", "items": [
-          { "code": "DH-1301", "name": "Dinner Set · 21 Pieces", "size": "Serves 6", "r": { "type": "set", "glaze": "#F6F3EC", "deco": "gold" } },
-          { "code": "DH-1302", "name": "Dinner Set · 33 Pieces", "size": "Serves 6", "r": { "type": "set", "glaze": "#F6F3EC", "deco": "band", "color": "#2E4A7A" } },
-          { "code": "DH-1303", "name": "Tea Set · 15 Pieces", "size": "Serves 6", "r": { "type": "pot", "glaze": "#F6F3EC", "spout": true, "deco": "gold" } },
-          { "code": "DH-1304", "name": "Mug Gift Pair", "size": "2 × 320 ml", "r": { "type": "mug", "glaze": "#3D6E7D", "speckle": 0.3 } },
-          { "code": "DH-1305", "name": "Snack Bowl Gift Set", "size": "4 bowls", "r": { "type": "set", "glaze": "#C8963A", "speckle": 0.3, "bowls": true } }
-        ]}
+        {
+          "name": "Sets",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-1301",
+              "name": "Dinner Set · 21 Pieces",
+              "size": "Serves 6",
+              "r": {
+                "type": "set",
+                "glaze": "#F6F3EC",
+                "deco": "gold"
+              }
+            },
+            {
+              "code": "DH-1302",
+              "name": "Dinner Set · 33 Pieces",
+              "size": "Serves 6",
+              "r": {
+                "type": "set",
+                "glaze": "#F6F3EC",
+                "deco": "band",
+                "color": "#2E4A7A"
+              }
+            },
+            {
+              "code": "DH-1303",
+              "name": "Tea Set · 15 Pieces",
+              "size": "Serves 6",
+              "r": {
+                "type": "pot",
+                "glaze": "#F6F3EC",
+                "spout": true,
+                "deco": "gold"
+              }
+            },
+            {
+              "code": "DH-1304",
+              "name": "Mug Gift Pair",
+              "size": "2 × 320 ml",
+              "r": {
+                "type": "mug",
+                "glaze": "#3D6E7D",
+                "speckle": 0.3
+              }
+            },
+            {
+              "code": "DH-1305",
+              "name": "Snack Bowl Gift Set",
+              "size": "4 bowls",
+              "r": {
+                "type": "set",
+                "glaze": "#C8963A",
+                "speckle": 0.3,
+                "bowls": true
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -250,14 +1202,77 @@
       "tagline": "Earthy, reactive, one of a kind.",
       "intro": "Stoneware fired at high temperature with reactive glazes that pool and break over the clay. Every piece varies slightly, and that variation is the point.",
       "series": [
-        { "name": "Reactive Glaze", "note": "", "items": [
-          { "code": "DH-1401", "name": "Basalt Dinner Plate", "size": "Ø 27 cm", "r": { "type": "coupe", "glaze": "#3A3836", "speckle": 0.8, "reactive": true } },
-          { "code": "DH-1402", "name": "Sandstone Plate", "size": "Ø 26 cm", "r": { "type": "coupe", "glaze": "#C9B79C", "speckle": 0.9, "reactive": true } },
-          { "code": "DH-1403", "name": "Lagoon Bowl", "size": "Ø 16 cm", "r": { "type": "bowl", "glaze": "#3F7474", "speckle": 0.7, "reactive": true } },
-          { "code": "DH-1404", "name": "Rust Side Plate", "size": "Ø 21 cm", "r": { "type": "coupe", "glaze": "#9A4E2C", "speckle": 0.8, "reactive": true } },
-          { "code": "DH-1405", "name": "Oatmeal Mug", "size": "350 ml", "r": { "type": "mug", "glaze": "#D9CBB2", "speckle": 1.0 } },
-          { "code": "DH-1406", "name": "Moss Pasta Bowl", "size": "Ø 22 cm", "r": { "type": "deep", "glaze": "#5E6B4A", "speckle": 0.8, "reactive": true } }
-        ]}
+        {
+          "name": "Reactive Glaze",
+          "note": "",
+          "items": [
+            {
+              "code": "DH-1401",
+              "name": "Basalt Dinner Plate",
+              "size": "Ø 27 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#3A3836",
+                "speckle": 0.8,
+                "reactive": true
+              }
+            },
+            {
+              "code": "DH-1402",
+              "name": "Sandstone Plate",
+              "size": "Ø 26 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#C9B79C",
+                "speckle": 0.9,
+                "reactive": true
+              }
+            },
+            {
+              "code": "DH-1403",
+              "name": "Lagoon Bowl",
+              "size": "Ø 16 cm",
+              "r": {
+                "type": "bowl",
+                "glaze": "#3F7474",
+                "speckle": 0.7,
+                "reactive": true
+              }
+            },
+            {
+              "code": "DH-1404",
+              "name": "Rust Side Plate",
+              "size": "Ø 21 cm",
+              "r": {
+                "type": "coupe",
+                "glaze": "#9A4E2C",
+                "speckle": 0.8,
+                "reactive": true
+              }
+            },
+            {
+              "code": "DH-1405",
+              "name": "Oatmeal Mug",
+              "size": "350 ml",
+              "r": {
+                "type": "mug",
+                "glaze": "#D9CBB2",
+                "speckle": 1.0
+              }
+            },
+            {
+              "code": "DH-1406",
+              "name": "Moss Pasta Bowl",
+              "size": "Ø 22 cm",
+              "r": {
+                "type": "deep",
+                "glaze": "#5E6B4A",
+                "speckle": 0.8,
+                "reactive": true
+              }
+            }
+          ]
+        }
       ]
     }
   ]

@@ -2,11 +2,11 @@ import { site, categories, nav, faqs, seoFor, siteUrl } from '../lib/site.js';
 
 export function GET() {
   const lines = [
-    '# Dishhouse',
+    '# Dish House',
     '',
     `> ${site.description} Tagline: "Bringing warmth to the table".`,
     '',
-    `Dishhouse supplies ceramic hotelware, decorative crockery, stoneware, crested mess crockery and dinner/gift sets. Custom logo, crest and colour decoration is available. Enquiries: ${site.contact.person}, phone/WhatsApp ${site.contact.phone}.`,
+    `Dish House supplies ceramic hotelware, decorative crockery, stoneware, crested mess crockery and dinner/gift sets. Custom logo, crest and colour decoration is available. Enquiries: ${site.contact.person}, phone/WhatsApp ${site.contact.phone}.`,
     '',
     '## Main pages',
     `- [Home](${siteUrl}/): overview, materials, custom decoration process, FAQs`,

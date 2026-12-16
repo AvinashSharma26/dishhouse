@@ -1,7 +1,7 @@
 import { site, categories, seoFor, siteUrl } from '../lib/site.js';
 
 export function GET() {
-  const out = ['# Dishhouse — full product list', '', `> ${site.description}`, '', `Contact: ${site.contact.person}, ${site.contact.phone} (phone/WhatsApp). Website: ${siteUrl}`, ''];
+  const out = ['# Dish House — full product list', '', `> ${site.description}`, '', `Contact: ${site.contact.person}, ${site.contact.phone} (phone/WhatsApp). Website: ${siteUrl}`, ''];
   for (const c of categories) {
     out.push(`## ${seoFor(c).h1} (${c.group})`, `URL: ${siteUrl}/collections/${c.slug}/`, '', c.intro, '');
     for (const s of c.series) {

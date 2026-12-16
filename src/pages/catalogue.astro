@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { wa, categories, cover, photo, catalogue, siteUrl } from '../lib/site.js';
+
+const signature = categories.filter((c) => c.group === 'Signature Collection');
+const pageTitles = ['Cover', 'Blue Ceramic Dinnerware Collection', 'Blue Teal Ceramic Tableware', 'Earthy Speckled Stoneware Collection', 'Rustic Speckled Ceramic Tableware', 'Sage Green Ceramic Dinnerware', 'Sage Green Ridged Dinnerware Set', 'Handcrafted Spiral Ceramic Bowl', 'Rustic Speckled Ceramic Bowl', 'Cobalt Teardrop-Rim Bowl'];
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'DigitalDocument',
+  name: 'Dish House Ceramic Tableware Collection — Catalogue',
+  description: 'A curated collection for refined dining: bowls, plates and dinnerware.',
+  encodingFormat: 'application/pdf',
+  url: `${siteUrl}${catalogue.pdf}`,
+  publisher: { '@id': `${siteUrl}/#organization` },
+}];
+---
+<Base title="Ceramic Tableware Catalogue (PDF Download)" description="Download the Dish House ceramic tableware catalogue: blue, sage green and speckled stoneware dinnerware sets, plates and signature bowls for hotels and restaurants." schema={schema} image={photo('catcover')}>
+  <PageHero crumbs={[{ label: 'Catalogue' }]} image={photo('hero')} title="Ceramic tableware catalogue">
+    <Fragment slot="lead">A curated collection for refined dining: bowls, plates and dinnerware. Browse the pages below or download the full PDF.</Fragment>
+    <div class="acts">
+      <a class="btn light" href={catalogue.pdf} download>Download catalogue (PDF, {catalogue.size})</a>
+      <a class="btn ghost-light" href={catalogue.pdf} target="_blank" rel="noopener">Open in browser</a>
+    </div>
+  </PageHero>
+
+  <section class="sec" id="catalogue">
+    <div class="wrap">
+      <div class="shead">
+        <span class="eyebrow">Inside the catalogue</span>
+        <h2>Catalogue pages</h2>
+        <hr class="rule" />
+        <p class="lead">Ten pages covering our blue, speckled and sage green dinnerware and our signature bowls.</p>
+      </div>
+      <div class="pages">
+        {catalogue.pages.map((p, i) => (
+          <a href={`${catalogue.pdf}#page=${i + 1}`} target="_blank" rel="noopener" class="pg" data-reveal>
+            <img src={p} alt={`Catalogue page ${i + 1}: ${pageTitles[i]}`} loading="lazy" width="520" height="736" />
+            <span>{i + 1}. {pageTitles[i]}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-cream">
+    <div class="wrap">
+      <div class="shead">
+        <span class="eyebrow">Shop the catalogue</span>
+        <h2>Signature collection</h2>
+        <hr class="rule" />
+      </div>
+      <div class="sig">
+        {signature.map((c) => (
+          <a href={`/collections/${c.slug}/`} class="sc">
+            <div class="spic"><img src={cover(c)} alt={`${c.name} by Dish House`} loading="lazy" /></div>
+            <div class="sm">
+              <h3>{c.name}</h3>
+              <p>{c.tagline}</p>
+              <span class="link">View products →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">Prices & samples</span>
+        <h2>Need a price list or samples?</h2>
+        <hr class="rule" />
+        <p class="lead" style="margin-top:22px">Tell us which pieces you like from the catalogue and the quantities you need. We will share prices, sizes and lead time, and arrange samples for bulk orders.</p>
+        <a class="btn" style="margin-top:28px" href={wa('Hello Dish House, I saw your catalogue and would like prices for some pieces.')} target="_blank" rel="noopener">Ask for prices on WhatsApp</a>
+      </div>
+      <div class="ph"><img src={photo('catcover')} alt="Dish House ceramic tableware set on a dining table" loading="lazy" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .pages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+  .pg { display: grid; gap: 10px; }
+  .pg img { width: 100%; aspect-ratio: 1 / 1.414; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); transition: transform 0.25s; }
+  .pg:hover img { transform: translateY(-3px); }
+  .pg span { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+  .sig { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .sc { background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.25s; }
+  .sc:hover { box-shadow: var(--shadow); }
+  .spic { aspect-ratio: 1; overflow: hidden; }
+  .spic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .sc:hover .spic img { transform: scale(1.04); }
+  .sm { padding: 16px 18px 10px; display: grid; gap: 4px; }
+  .sm p { font-size: 14.5px; color: var(--mute); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .ph { border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 5; max-height: 560px; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1000px) { .pages { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sig { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .pages { grid-template-columns: 1fr 1fr; gap: 14px; } .sig { gap: 12px; } .sm p { display: none; } }
+</style>

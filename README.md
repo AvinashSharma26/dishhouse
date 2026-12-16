@@ -1,6 +1,6 @@
-# Dishhouse — dishhouse.in
+# Dish House — dishhouse.in
 
-Website for Dishhouse, ceramic & stoneware tableware. Built with [Astro](https://astro.build), Three.js, GSAP and Lenis.
+Website for Dish House, ceramic & stoneware tableware. Built with [Astro](https://astro.build), Three.js, GSAP and Lenis.
 
 ## Run locally
 

@@ -1,5 +1,5 @@
 ---
-import { nav, categories, site, wa, groups } from '../lib/site.js';
+import { nav, categories, site, wa, groups, catalogue } from '../lib/site.js';
 import Logo from './Logo.astro';
 const path = Astro.url.pathname;
 const active = (href) => path.startsWith(href);
@@ -8,14 +8,15 @@ const active = (href) => path.startsWith(href);
   <div class="wrap tb">
     <p>Ceramic &amp; stoneware crockery for hotels, restaurants and homes</p>
     <div class="tb-r">
+      <a href={catalogue.pdf} download>Download catalogue</a>
       <a href={`tel:${site.contact.tel}`}>Call {site.contact.phone}</a>
-      <a href={wa('Hello Dishhouse')} target="_blank" rel="noopener">WhatsApp</a>
+      <a href={wa('Hello Dish House')} target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </div>
 <header class="nav" data-nav>
   <div class="wrap bar">
-    <a href="/" class="brand" aria-label="Dishhouse home"><Logo /></a>
+    <a href="/" class="brand" aria-label="Dish House home"><Logo /></a>
     <nav class="links" aria-label="Main">
       <a href="/" class:list={[{ on: path === '/' }]}>Home</a>
       {nav.map((n) => (
@@ -66,7 +67,7 @@ const active = (href) => path.startsWith(href);
   .links > a.on, .has-mega > a.on { border-bottom-color: var(--green); }
   .links svg { width: 12px; height: 12px; }
   .has-mega { position: relative; }
-  .mega { position: absolute; top: 100%; left: 50%; translate: -50% 0; width: min(720px, 90vw); display: grid; grid-template-columns: repeat(5, auto); gap: 24px; padding: 22px 24px; background: #fff; border: 1px solid var(--line); border-radius: 0 0 8px 8px; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; }
+  .mega { position: absolute; top: 100%; left: 50%; translate: -50% 0; width: min(640px, 90vw); display: grid; grid-template-columns: repeat(3, auto); gap: 20px 36px; padding: 22px 24px; background: #fff; border: 1px solid var(--line); border-radius: 0 0 8px 8px; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; }
   .has-mega:hover .mega, .has-mega:focus-within .mega { opacity: 1; visibility: visible; }
   .mega .col { display: grid; align-content: start; gap: 2px; }
   .mega .g, .sheet .g { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); margin-bottom: 6px; }
@@ -88,7 +89,8 @@ const active = (href) => path.startsWith(href);
   .cats a { padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; }
   .sheet .btn { justify-self: start; }
   @media (max-width: 1080px) { .links, .cta { display: none; } .burger { display: block; } }
-  @media (max-width: 720px) { .topbar p { display: none; } .tb { justify-content: center; } .bar { height: 70px; } .sheet { height: calc(100vh - 70px); } }
+  @media (max-width: 520px) { .tb-r a[download] { display: none; } }
+  @media (max-width: 720px) { .topbar p { display: none; } .tb { justify-content: center; } .tb-r { gap: 16px; white-space: nowrap; } .bar { height: 70px; } .sheet { height: calc(100vh - 70px); } }
 </style>
 
 <script>

@@ -8,6 +8,6 @@ const { item, showCat = false } = Astro.props;
     <p class="code">{item.code}{showCat && item.categoryName ? ` · ${item.categoryName}` : ''}</p>
     <h3 class="name">{item.name}</h3>
     <p class="size">{item.size}</p>
-    <a class="ask" href={wa(`Hello Dishhouse, I'm interested in ${item.name} (${item.code}, ${item.size}). Please share price and availability.`)} target="_blank" rel="noopener">Enquire on WhatsApp →</a>
+    <a class="ask" href={wa(`Hello Dish House, I'm interested in ${item.name} (${item.code}, ${item.size}). Please share price and availability.`)} target="_blank" rel="noopener">Enquire on WhatsApp →</a>
   </div>
 </article>
