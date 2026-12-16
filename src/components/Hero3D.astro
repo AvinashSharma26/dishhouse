@@ -80,7 +80,7 @@
     camera.position.set(0, 0.4, 9.5);
 
     const key = new THREE.DirectionalLight(0xfff1dc, 2.2); key.position.set(-4, 6, 5); scene.add(key);
-    const rim = new THREE.DirectionalLight(0x6f8fff, 3.0); rim.position.set(5, -1, -4); scene.add(rim);
+    const rim = new THREE.DirectionalLight(0xb5c9ac, 2.6); rim.position.set(5, -1, -4); scene.add(rim);
     scene.add(new THREE.AmbientLight(0xffffff, 0.15));
 
     const seg = small ? 72 : 128;
@@ -99,7 +99,7 @@
     // bowl — cobalt reactive
     const bowl = new THREE.Mesh(
       lathe([[0, 0.06], [0.45, 0.08], [0.78, 0.3], [0.98, 0.7], [1.02, 0.74], [1.06, 0.72], [0.98, 0.42], [0.74, 0.08], [0.5, -0.02], [0.46, -0.1], [0.32, -0.1], [0.3, -0.02], [0, -0.02]], seg),
-      mat(glazeTexture('#1d3a94', { reactive: '#4f78e8', rim: '#cfc8b8', speckle: 1200 }), { roughness: 0.22, color: 0xbfcaf0 })
+      mat(glazeTexture('#35553a', { reactive: '#8fae86', rim: '#e6e0d2', speckle: 1200 }), { roughness: 0.24, color: 0xdfe8da })
     );
     // cup — basalt stoneware
     const cupGroup = new THREE.Group();

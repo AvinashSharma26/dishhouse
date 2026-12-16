@@ -1,36 +1,100 @@
 ---
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
 import '@fontsource-variable/manrope';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../lib/site.js';
+import { site, siteUrl } from '../lib/site.js';
 
-const { title, description = site.description } = Astro.props;
-const full = title ? `${title} · Dishhouse` : 'Dishhouse · Porcelain & Stoneware Tableware';
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const {
+  title,
+  description = site.description,
+  image = '/og.jpg',
+  imageAlt = 'Dishhouse — Bringing warmth to the table',
+  noindex = false,
+  schema = [],
+} = Astro.props;
+
+const full = title ? `${title} | Dishhouse` : 'Dishhouse | Porcelain & Stoneware Crockery for Hotels';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${siteUrl}/#organization`,
+  name: 'Dishhouse',
+  url: siteUrl,
+  logo: `${siteUrl}/fav-512.png`,
+  image: `${siteUrl}/og.jpg`,
+  slogan: 'Bringing warmth to the table',
+  description: site.description,
+  areaServed: 'IN',
+  contactPoint: [{
+    '@type': 'ContactPoint',
+    telephone: site.contact.tel,
+    contactType: 'sales',
+    name: site.contact.person,
+    areaServed: 'IN',
+    availableLanguage: ['English', 'Hindi'],
+  }],
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  name: 'Dishhouse',
+  url: siteUrl,
+  inLanguage: 'en-IN',
+  publisher: { '@id': `${siteUrl}/#organization` },
+};
+const ld = [org, website, ...schema];
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#111312" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="theme-color" content="#2e4a2f" />
+    <meta name="author" content="Dishhouse" />
+    <meta name="geo.region" content="IN" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dishhouse" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={full} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/fav-512.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
+
+    {ld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <div class="loader" aria-hidden="true"><span></span></div>
     <Nav />
-    <main>
+    <main id="main">
       <slot />
     </main>
     <Footer />
@@ -45,8 +109,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     position: fixed; inset: 0; z-index: 200; background: var(--basalt); display: grid; place-items: center;
     pointer-events: none; transition: opacity 0.7s 0.15s, visibility 0.7s 0.15s;
   }
-  .loader span { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(236, 232, 224, 0.15); border-top-color: var(--cobalt-2); animation: spin 0.9s linear infinite; }
+  .loader span { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(243, 240, 235, 0.15); border-top-color: var(--cobalt-2); animation: spin 0.9s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   html.ready .loader { opacity: 0; visibility: hidden; }
   @media (scripting: none) { .loader { display: none; } }
+  .skip { position: fixed; left: 12px; top: -60px; z-index: 300; background: var(--cobalt); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; transition: top 0.2s; }
+  .skip:focus { top: 12px; }
 </style>

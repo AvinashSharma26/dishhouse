@@ -1,11 +1,13 @@
 ---
 import { nav, categories, site, wa } from '../lib/site.js';
+import Logo from './Logo.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="foot">
   <div class="wrap">
     <div class="top">
       <div class="pitch">
+        <div class="flogo"><Logo tone="cream" /></div>
         <h2 data-split>Let's set a<br /><em>better table.</em></h2>
         <div class="acts">
           <a class="btn blue" href={wa('Hello Dishhouse, I would like a quote.')} target="_blank" rel="noopener">WhatsApp us
@@ -36,7 +38,7 @@ const year = new Date().getFullYear();
         </div>
       </div>
     </div>
-    <div class="word" aria-hidden="true">dishhouse</div>
+    <div class="emb" aria-hidden="true"><img src="/brand/logo-full-cream.webp" alt="" loading="lazy" /></div>
     <div class="base">
       <p>© {year} Dishhouse. All rights reserved.</p>
       <p>Porcelain &amp; stoneware tableware, India</p>
@@ -45,12 +47,15 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .foot { background: #0b0c0c; padding: clamp(90px, 12vw, 160px) 0 28px; overflow: hidden; position: relative; }
+  .foot { background: #141c12; padding: clamp(90px, 12vw, 160px) 0 28px; overflow: hidden; position: relative; }
   .foot::before {
     content: ''; position: absolute; left: 50%; bottom: -30vw; translate: -50% 0; width: 120vw; height: 60vw;
-    background: radial-gradient(closest-side, rgba(45, 86, 216, 0.35), transparent); pointer-events: none;
+    background: radial-gradient(closest-side, rgba(143, 168, 128, 0.35), transparent); pointer-events: none;
   }
   .top { display: grid; grid-template-columns: 1.1fr 1.4fr; gap: clamp(40px, 6vw, 90px); position: relative; }
+  .flogo { margin-bottom: 40px; color: var(--lime); }
+  .emb { display: grid; place-items: center; margin: clamp(60px, 8vw, 110px) 0 40px; position: relative; }
+  .emb img { width: min(300px, 60vw); opacity: 0.9; }
   .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
   .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .cols div { display: grid; align-content: start; gap: 8px; font-size: 15px; }
@@ -60,7 +65,7 @@ const year = new Date().getFullYear();
   .mut { color: var(--mute-d); }
   .word {
     font-family: var(--serif); font-size: clamp(80px, 21vw, 330px); line-height: 0.8; letter-spacing: -0.06em;
-    font-variation-settings: 'SOFT' 100, 'WONK' 1; margin: clamp(60px, 9vw, 120px) 0 30px; text-align: center;
+    margin: clamp(60px, 9vw, 120px) 0 30px; text-align: center;
     background: linear-gradient(180deg, rgba(236, 232, 224, 0.2), rgba(236, 232, 224, 0.02)); -webkit-background-clip: text; background-clip: text; color: transparent;
     position: relative;
   }

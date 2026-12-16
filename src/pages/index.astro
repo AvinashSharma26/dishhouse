@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero3D from '../components/Hero3D.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { categories, allItems, cover, img, photo, wa, site } from '../lib/site.js';
+import { categories, allItems, cover, img, photo, wa, site, faqs } from '../lib/site.js';
 
 const shapes = allItems.length;
 const featured = ['DH-1401', 'DH-802', 'DH-1101', 'DH-1001', 'DH-503', 'DH-911', 'DH-311', 'DH-1403'].map((c) => allItems.find((i) => i.code === c));
@@ -17,6 +17,12 @@ const why = [
   { t: 'Porcelain & stoneware', d: 'Bright white porcelain for classic service, and reactive-glaze stoneware for warm, rustic tables.', i: 'M20 6c8 6 12 12 12 18a12 12 0 0 1-24 0c0-6 4-12 12-18z' },
 ];
 
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+
 const steps = [
   { t: 'Share your idea', d: 'Send your logo, crest, colours or a reference photo on WhatsApp.' },
   { t: 'Pick the shapes', d: 'Choose plates, bowls and cups from our collections, in the sizes you need.' },
@@ -24,13 +30,13 @@ const steps = [
   { t: 'Production & delivery', d: 'Your order is fired, quality-checked, packed and shipped to your site.' },
 ];
 ---
-<Base>
+<Base schema={schema}>
   <!-- HERO -->
   <section class="hero">
     <Hero3D />
     <div class="wrap hero-in">
-      <p class="label" data-reveal="0.2">Porcelain, stoneware &amp; custom crockery</p>
-      <h1 data-split>Tableware,<br />fired <em>for service.</em></h1>
+      <h1 class="label kick" data-reveal="0.2">Porcelain &amp; stoneware crockery for hotels, restaurants and homes</h1>
+      <p class="display tag" data-split>Bringing <em>warmth</em><br />to the table.</p>
       <p class="lead" data-reveal="0.5">Plates, bowls, platters and cups for hotels, restaurants, caterers and homes, in plain white, precious-metal and reactive-glaze finishes.</p>
       <div class="acts" data-reveal="0.65">
         <a href="/collections/" class="btn">Explore collections
@@ -174,6 +180,25 @@ const steps = [
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section class="faq light band" id="faq">
+    <div class="wrap fgrid">
+      <div>
+        <p class="label" data-reveal>Questions</p>
+        <h2 data-split>Crockery <em>questions,</em> answered.</h2>
+        <p class="lead" data-reveal>Can't find what you need? Call or WhatsApp {site.contact.person} on {site.contact.phone}.</p>
+      </div>
+      <div class="qs" data-stagger>
+        {faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary><h3>{f.q}</h3><span aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- FEATURED -->
   <section class="feat light-2 band">
     <div class="wrap">
@@ -194,13 +219,15 @@ const steps = [
   .hero {
     min-height: 100svh; display: grid; grid-template-rows: 1fr auto; overflow: hidden;
     background:
-      radial-gradient(60% 70% at 75% 45%, rgba(45, 86, 216, 0.28), transparent 70%),
+      radial-gradient(60% 70% at 75% 45%, rgba(143, 168, 128, 0.28), transparent 70%),
       radial-gradient(50% 60% at 10% 100%, rgba(140, 120, 90, 0.18), transparent 70%),
       var(--basalt);
   }
   .hero-in { position: relative; z-index: 2; align-self: center; padding-top: 130px; pointer-events: none; }
   .hero-in a { pointer-events: auto; }
-  .hero h1 { margin: 24px 0 28px; max-width: 9.5ch; }
+  .hero .kick { font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: 0; line-height: 1.4; max-width: none; margin: 0; }
+  .hero .tag { font-size: clamp(48px, 8.4vw, 128px); margin: 24px 0 28px; max-width: 16ch; }
+  .hero .tag em { font-style: italic; color: var(--cobalt-2); }
   .hero .lead { max-width: 44ch; }
   .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
   .hero-foot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-bottom: 32px; padding-top: 40px; }
@@ -251,7 +278,7 @@ const steps = [
   .hpic { aspect-ratio: 1.05; border-radius: 16px; overflow: hidden; background: var(--basalt-3); }
   .hpic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.3s var(--ease); }
   .hcard:hover .hpic img { transform: scale(1.08); }
-  .n { background: rgba(17, 19, 18, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 4px 10px; border-radius: 999px; color: var(--lime) !important; }
+  .n { background: rgba(27, 36, 25, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 4px 10px; border-radius: 999px; color: var(--lime) !important; }
   .hmeta { padding: 20px 8px 6px; display: grid; gap: 6px; }
   .grp { font-size: 13px; color: var(--mute-d); }
   .tg { color: var(--mute-d); font-size: 15px; }
@@ -281,7 +308,7 @@ const steps = [
   @media (max-width: 800px) { .mat-grid { grid-template-columns: 1fr; } }
 
   /* why */
-  .why { background: radial-gradient(60% 50% at 0% 0%, rgba(45, 86, 216, 0.2), transparent 60%), var(--basalt-2); }
+  .why { background: radial-gradient(60% 50% at 0% 0%, rgba(143, 168, 128, 0.2), transparent 60%), var(--basalt-2); }
   .why-head { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: end; margin-bottom: 60px; }
   .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .wcard { position: relative; padding: 32px 28px 34px; display: grid; gap: 12px; align-content: start; transition: transform 0.6s var(--ease); }
@@ -303,6 +330,22 @@ const steps = [
   .proc-cta div { display: grid; gap: 24px; justify-items: start; }
   @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .proc-cta { grid-template-columns: 1fr; justify-items: center; } }
+
+  /* faq */
+  .fgrid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 6vw, 90px); align-items: start; }
+  .fgrid h2 { margin: 18px 0 24px; }
+  .qs { border-top: 1px solid var(--line-l); }
+  details { border-bottom: 1px solid var(--line-l); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; min-height: 44px; }
+  summary::-webkit-details-marker { display: none; }
+  summary h3 { font-size: clamp(21px, 2vw, 26px); }
+  summary span { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-l); position: relative; transition: background 0.3s, transform 0.4s var(--ease); }
+  summary span::before, summary span::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; translate: -50% -50%; }
+  summary span::after { rotate: 90deg; transition: rotate 0.3s; }
+  details[open] summary span { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+  details[open] summary span::after { rotate: 0deg; }
+  details p { color: var(--mute); padding: 0 50px 24px 0; max-width: 70ch; }
+  @media (max-width: 900px) { .fgrid { grid-template-columns: 1fr; } }
 
   /* featured */
   .feat-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 50px; }

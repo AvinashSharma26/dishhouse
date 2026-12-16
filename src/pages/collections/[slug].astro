@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { categories, cover, wa } from '../../lib/site.js';
+import { categories, cover, wa, seoFor, img, siteUrl } from '../../lib/site.js';
 
 export function getStaticPaths() {
   return categories.map((c, i) => ({
@@ -12,10 +12,30 @@ export function getStaticPaths() {
 }
 const { cat, prev, next } = Astro.props;
 const total = cat.series.reduce((n, s) => n + s.items.length, 0);
+const seo = seoFor(cat);
+const items = cat.series.flatMap((s) => s.items);
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: seo.h1,
+  description: seo.description,
+  url: `${siteUrl}/collections/${cat.slug}/`,
+  isPartOf: { '@id': `${siteUrl}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${it.name} (${it.size})`,
+      image: `${siteUrl}${img(it.code)}`,
+    })),
+  },
+}];
 ---
-<Base title={cat.name} description={`${cat.name} by Dishhouse — ${cat.tagline} ${cat.intro}`}>
+<Base title={seo.title} description={seo.description} schema={schema}>
   <PageHero crumbs={[{ href: '/collections/', label: 'Collections' }, { label: cat.name }]} label={cat.group} image={cover(cat)} alt={`${cat.name} by Dishhouse`}>
-    <Fragment slot="title">{cat.name}</Fragment>
+    <Fragment slot="title">{seo.h1}</Fragment>
     <Fragment slot="lead">{cat.intro}</Fragment>
     <div class="facts" data-reveal="0.45">
       <span class="glass">{total} pieces</span>

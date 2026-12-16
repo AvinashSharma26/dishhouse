@@ -1,6 +1,18 @@
 ---
 const { crumbs = [], label, image, alt = '' } = Astro.props;
+const base = 'https://dishhouse.in';
+const bc = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((c, i, arr) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href || Astro.url.pathname, base).href,
+  })),
+};
 ---
+<script type="application/ld+json" set:html={JSON.stringify(bc)} />
 <section class:list={['phero', { 'has-img': image }]}>
   <div class="wrap pgrid">
     <div class="ptext">
@@ -27,7 +39,7 @@ const { crumbs = [], label, image, alt = '' } = Astro.props;
   .has-img .pgrid { grid-template-columns: 1.15fr 0.85fr; }
   .has-img h1 { font-size: clamp(44px, 6.6vw, 104px); }
   .pimg { aspect-ratio: 4 / 5; box-shadow: 0 50px 80px -40px rgba(0, 0, 0, 0.8); }
-  .shine { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 40%), linear-gradient(0deg, rgba(17, 19, 18, 0.35), transparent 40%); pointer-events: none; }
+  .shine { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 40%), linear-gradient(0deg, rgba(27, 36, 25, 0.35), transparent 40%); pointer-events: none; }
   @media (max-width: 860px) {
     .has-img .pgrid { grid-template-columns: 1fr; }
     .pimg { aspect-ratio: 4 / 3; }

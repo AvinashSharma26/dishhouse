@@ -4,9 +4,9 @@ import PageHero from '../../components/PageHero.astro';
 import { categories, groups, cover, photo } from '../../lib/site.js';
 const count = (c) => c.series.reduce((n, s) => n + s.items.length, 0);
 ---
-<Base title="Collections" description="All Dishhouse tableware collections: porcelain hotelware, decorative ranges, stoneware, institutional crockery and gift sets.">
+<Base title="Porcelain & Stoneware Crockery Collections" description="Browse 14 Dishhouse crockery collections: porcelain plates, bowls, platters, cups, gold rim, stoneware, crested mess crockery and dinner sets.">
   <PageHero crumbs={[{ label: 'Collections' }]} label="The full range" image={photo('collections')} alt="Shelves of plates and bowls">
-    <Fragment slot="title">Every piece, <em>every table.</em></Fragment>
+    <Fragment slot="title">Crockery collections for <em>every table.</em></Fragment>
     <Fragment slot="lead">Fourteen collections across porcelain hotelware, decorative ranges, stoneware, institutional crockery and retail gift sets.</Fragment>
   </PageHero>
 
