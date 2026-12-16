@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site.js';
+
+const { title, description = site.description } = Astro.props;
+const full = title ? `${title} · Dishhouse` : 'Dishhouse · Porcelain & Stoneware Tableware';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#111312" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="loader" aria-hidden="true"><span></span></div>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/motion.js';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .loader {
+    position: fixed; inset: 0; z-index: 200; background: var(--basalt); display: grid; place-items: center;
+    pointer-events: none; transition: opacity 0.7s 0.15s, visibility 0.7s 0.15s;
+  }
+  .loader span { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(236, 232, 224, 0.15); border-top-color: var(--cobalt-2); animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  html.ready .loader { opacity: 0; visibility: hidden; }
+  @media (scripting: none) { .loader { display: none; } }
+</style>

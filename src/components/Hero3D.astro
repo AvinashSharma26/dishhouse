@@ -1,0 +1,187 @@
+---
+---
+<div class="stage" data-stage>
+  <canvas data-gl aria-hidden="true"></canvas>
+  <img class="fallback" src="/photos/sq-1731162694065-b4e5f6a667e6.webp" alt="" />
+</div>
+
+<style>
+  .stage { position: absolute; inset: 0; }
+  canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s ease 0.2s; }
+  .stage.on canvas { opacity: 1; }
+  .fallback { position: absolute; right: 4%; top: 50%; width: min(44vw, 560px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; translate: 0 -50%; opacity: 0.9; }
+  .stage.on .fallback { display: none; }
+</style>
+
+<script>
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+  const stage = document.querySelector('[data-stage]');
+  const canvas = stage?.querySelector('[data-gl]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function glazeTexture(base, opts = {}) {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = base; g.fillRect(0, 0, 1024, 512);
+    if (opts.reactive) {
+      for (let i = 0; i < 60; i++) {
+        const x = Math.random() * 1024, y = Math.random() * 512, r = 40 + Math.random() * 160;
+        const gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, opts.reactive + '55'); gr.addColorStop(1, opts.reactive + '00');
+        g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      // rim break: lighter band at top of v
+      const lg = g.createLinearGradient(0, 0, 0, 512);
+      lg.addColorStop(0.0, '#ffffff00'); lg.addColorStop(0.62, '#ffffff00'); lg.addColorStop(0.72, opts.rim || '#e9e3d6'); lg.addColorStop(0.8, '#ffffff00');
+      g.fillStyle = lg; g.globalAlpha = 0.55; g.fillRect(0, 0, 1024, 512); g.globalAlpha = 1;
+    }
+    const n = opts.speckle ?? 2600;
+    for (let i = 0; i < n; i++) {
+      g.fillStyle = Math.random() < 0.8 ? 'rgba(40,32,24,.55)' : 'rgba(255,255,255,.35)';
+      const s = Math.random() * 2.2 + 0.4;
+      g.beginPath(); g.arc(Math.random() * 1024, Math.random() * 512, s, 0, Math.PI * 2); g.fill();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = THREE.RepeatWrapping;
+    return t;
+  }
+
+  const lathe = (pts, seg) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
+
+  function stone(r, detail, seed) {
+    const geo = new THREE.IcosahedronGeometry(r, detail);
+    const p = geo.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      const k = 1 + 0.22 * Math.sin(v.x * 7 + seed) * Math.cos(v.y * 5 + seed * 2) + 0.12 * Math.sin(v.z * 11 + seed);
+      v.multiplyScalar(k); v.y *= 0.72;
+      p.setXYZ(i, v.x, v.y, v.z);
+    }
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  function init() {
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (e) { return; }
+    const small = innerWidth < 760;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    const scene = new THREE.Scene();
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    camera.position.set(0, 0.4, 9.5);
+
+    const key = new THREE.DirectionalLight(0xfff1dc, 2.2); key.position.set(-4, 6, 5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0x6f8fff, 3.0); rim.position.set(5, -1, -4); scene.add(rim);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+
+    const seg = small ? 72 : 128;
+    const mat = (map, extra = {}) => new THREE.MeshPhysicalMaterial({ map, roughness: 0.32, clearcoat: 0.9, clearcoatRoughness: 0.18, side: THREE.DoubleSide, ...extra });
+
+    const world = new THREE.Group();
+    scene.add(world);
+    const rig = new THREE.Group();
+    world.add(rig);
+
+    // plate — limestone speckle
+    const plate = new THREE.Mesh(
+      lathe([[0, 0.04], [0.95, 0.04], [1.2, 0.1], [1.55, 0.22], [1.6, 0.225], [1.62, 0.2], [1.55, 0.16], [1.2, 0.04], [0.95, -0.03], [0.85, -0.08], [0.72, -0.08], [0.7, -0.03], [0, -0.03]], seg),
+      mat(glazeTexture('#ebe5d8', { speckle: 3200 }))
+    );
+    // bowl — cobalt reactive
+    const bowl = new THREE.Mesh(
+      lathe([[0, 0.06], [0.45, 0.08], [0.78, 0.3], [0.98, 0.7], [1.02, 0.74], [1.06, 0.72], [0.98, 0.42], [0.74, 0.08], [0.5, -0.02], [0.46, -0.1], [0.32, -0.1], [0.3, -0.02], [0, -0.02]], seg),
+      mat(glazeTexture('#1d3a94', { reactive: '#4f78e8', rim: '#cfc8b8', speckle: 1200 }), { roughness: 0.22, color: 0xbfcaf0 })
+    );
+    // cup — basalt stoneware
+    const cupGroup = new THREE.Group();
+    const cup = new THREE.Mesh(
+      lathe([[0, 0.1], [0.42, 0.12], [0.55, 0.4], [0.6, 0.95], [0.63, 1.0], [0.67, 0.98], [0.64, 0.4], [0.52, 0.04], [0.42, -0.04], [0.3, -0.04], [0, -0.04]], seg),
+      mat(glazeTexture('#2b2927', { reactive: '#8a7e6c', rim: '#bfb3a0', speckle: 2600 }), { roughness: 0.45, clearcoat: 0.5 })
+    );
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.055, 16, 48, Math.PI * 1.3), cup.material);
+    handle.position.set(0.66, 0.52, 0); handle.rotation.z = -Math.PI * 0.65;
+    cupGroup.add(cup, handle);
+
+    plate.position.set(0, -0.35, 0);
+    bowl.position.set(-0.15, -0.18, 0.1); bowl.scale.setScalar(0.92);
+    cupGroup.position.set(1.45, 0.55, -0.6); cupGroup.scale.setScalar(0.9);
+    rig.add(plate, bowl, cupGroup);
+    rig.rotation.set(0.42, -0.4, 0.08);
+
+    // floating stones
+    const stones = [];
+    const sm = new THREE.MeshStandardMaterial({ color: 0x8c857a, roughness: 0.9, flatShading: true });
+    const sm2 = new THREE.MeshStandardMaterial({ color: 0x3a3c3a, roughness: 0.75, flatShading: true });
+    const count = small ? 9 : 16;
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.Mesh(stone(0.08 + Math.random() * 0.16, 1, i * 1.7), i % 3 ? sm : sm2);
+      const a = (i / count) * Math.PI * 2;
+      m.userData = { a, r: 2.3 + Math.random() * 1.6, y: (Math.random() - 0.5) * 3, s: 0.15 + Math.random() * 0.25, spin: Math.random() * 0.02 };
+      stones.push(m); world.add(m);
+    }
+
+    // soft contact shadow
+    const sc = document.createElement('canvas'); sc.width = sc.height = 256;
+    const sg = sc.getContext('2d'); const gr = sg.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); sg.fillStyle = gr; sg.fillRect(0, 0, 256, 256);
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.9; world.add(shadow);
+
+    const resize = () => {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      const wide = w > 900;
+      world.position.set(wide ? 2.35 : 0, wide ? -0.1 : -1.05, 0);
+      world.scale.setScalar(wide ? 0.86 : Math.min(0.78, w / 560));
+    };
+    resize();
+    addEventListener('resize', resize);
+
+    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+    let visible = true;
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(stage);
+
+    const clock = new THREE.Clock();
+    const tick = () => {
+      requestAnimationFrame(tick);
+      if (!visible) return;
+      const t = clock.getElapsedTime();
+      const p = Math.min(scrollY / (stage.clientHeight || 1), 1.2);
+      mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+      const m = reduce ? 0 : 1;
+      rig.rotation.y = -0.4 + t * 0.12 * m + p * 1.4 + mouse.x * 0.5;
+      rig.rotation.x = 0.42 + mouse.y * 0.25 - p * 0.3;
+      plate.position.y = -0.35 + Math.sin(t * 0.9) * 0.04 * m - p * 0.6;
+      bowl.position.y = -0.18 + Math.sin(t * 0.9 + 0.6) * 0.06 * m + p * 0.9;
+      bowl.rotation.y = t * 0.2 * m;
+      cupGroup.position.y = 0.55 + Math.sin(t * 1.1 + 1.2) * 0.08 * m + p * 1.5;
+      cupGroup.rotation.z = Math.sin(t * 0.7) * 0.08 * m - p * 0.4;
+      stones.forEach((s, i) => {
+        const u = s.userData; const a = u.a + t * u.s * 0.25 * m + p * 0.8;
+        s.position.set(Math.cos(a) * u.r, u.y + Math.sin(t * u.s + i) * 0.15 * m, Math.sin(a) * u.r - 0.5);
+        s.rotation.x += u.spin * m; s.rotation.y += u.spin * 0.7 * m;
+      });
+      shadow.material.opacity = 1 - p * 0.8;
+      renderer.render(scene, camera);
+    };
+    tick();
+    stage.classList.add('on');
+  }
+
+  if (stage && canvas) {
+    const test = document.createElement('canvas');
+    if (test.getContext('webgl2') || test.getContext('webgl')) init();
+  }
+</script>

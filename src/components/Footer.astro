@@ -1,0 +1,70 @@
+---
+import { nav, categories, site, wa } from '../lib/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
+      <div class="pitch">
+        <h2 data-split>Let's set a<br /><em>better table.</em></h2>
+        <div class="acts">
+          <a class="btn blue" href={wa('Hello Dishhouse, I would like a quote.')} target="_blank" rel="noopener">WhatsApp us
+            <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="btn ghost" href={`tel:${site.contact.tel}`}>{site.contact.phone}</a>
+        </div>
+      </div>
+      <div class="cols">
+        <div>
+          <p class="h">Explore</p>
+          <a href="/">Home</a>
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        </div>
+        <div>
+          <p class="h">Collections</p>
+          {categories.slice(0, 7).map((c) => <a href={`/collections/${c.slug}/`}>{c.name}</a>)}
+        </div>
+        <div>
+          <p class="h">&nbsp;</p>
+          {categories.slice(7).map((c) => <a href={`/collections/${c.slug}/`}>{c.name}</a>)}
+        </div>
+        <div>
+          <p class="h">Talk to us</p>
+          <p>{site.contact.person}</p>
+          <a href={`tel:${site.contact.tel}`}>{site.contact.phone}</a>
+          <a href={wa('Hello Dishhouse')} target="_blank" rel="noopener">WhatsApp</a>
+          <p class="mut">{site.domain}</p>
+        </div>
+      </div>
+    </div>
+    <div class="word" aria-hidden="true">dishhouse</div>
+    <div class="base">
+      <p>© {year} Dishhouse. All rights reserved.</p>
+      <p>Porcelain &amp; stoneware tableware, India</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot { background: #0b0c0c; padding: clamp(90px, 12vw, 160px) 0 28px; overflow: hidden; position: relative; }
+  .foot::before {
+    content: ''; position: absolute; left: 50%; bottom: -30vw; translate: -50% 0; width: 120vw; height: 60vw;
+    background: radial-gradient(closest-side, rgba(45, 86, 216, 0.35), transparent); pointer-events: none;
+  }
+  .top { display: grid; grid-template-columns: 1.1fr 1.4fr; gap: clamp(40px, 6vw, 90px); position: relative; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .cols div { display: grid; align-content: start; gap: 8px; font-size: 15px; }
+  .cols a { color: rgba(236, 232, 224, 0.72); transition: color 0.3s; width: fit-content; }
+  .cols a:hover { color: #fff; }
+  .h { font-size: 13px; color: var(--mute-d); margin-bottom: 6px; }
+  .mut { color: var(--mute-d); }
+  .word {
+    font-family: var(--serif); font-size: clamp(80px, 21vw, 330px); line-height: 0.8; letter-spacing: -0.06em;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1; margin: clamp(60px, 9vw, 120px) 0 30px; text-align: center;
+    background: linear-gradient(180deg, rgba(236, 232, 224, 0.2), rgba(236, 232, 224, 0.02)); -webkit-background-clip: text; background-clip: text; color: transparent;
+    position: relative;
+  }
+  .base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--mute-d); border-top: 1px solid var(--line-d); padding-top: 22px; position: relative; }
+  @media (max-width: 960px) { .top { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

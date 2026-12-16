@@ -1,0 +1,36 @@
+---
+const { crumbs = [], label, image, alt = '' } = Astro.props;
+---
+<section class:list={['phero', { 'has-img': image }]}>
+  <div class="wrap pgrid">
+    <div class="ptext">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        {crumbs.map((c) => <><span aria-hidden="true">/</span>{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>)}
+      </nav>
+      {label && <p class="label" data-reveal>{label}</p>}
+      <h1 data-split><slot name="title" /></h1>
+      <p class="lead" data-reveal="0.3"><slot name="lead" /></p>
+      <slot />
+    </div>
+    {image && (
+      <div class="pimg ph" data-clip>
+        <img src={image} alt={alt} data-parallax="-12" fetchpriority="high" />
+        <span class="shine" aria-hidden="true"></span>
+      </div>
+    )}
+  </div>
+</section>
+<style>
+  .label { margin-bottom: 22px; }
+  .pgrid { display: grid; gap: clamp(30px, 5vw, 70px); align-items: center; position: relative; z-index: 1; }
+  .has-img .pgrid { grid-template-columns: 1.15fr 0.85fr; }
+  .has-img h1 { font-size: clamp(44px, 6.6vw, 104px); }
+  .pimg { aspect-ratio: 4 / 5; box-shadow: 0 50px 80px -40px rgba(0, 0, 0, 0.8); }
+  .shine { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 40%), linear-gradient(0deg, rgba(17, 19, 18, 0.35), transparent 40%); pointer-events: none; }
+  @media (max-width: 860px) {
+    .has-img .pgrid { grid-template-columns: 1fr; }
+    .pimg { aspect-ratio: 4 / 3; }
+    .phero { padding-top: 120px; }
+  }
+</style>

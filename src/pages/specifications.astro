@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { photo, wa } from '../lib/site.js';
+
+const specs = [
+  { t: 'Edge chip resistance', d: 'Plates, platters and many bowls have a reinforced, rolled rim. The thickened edge spreads the force of a knock, which is where most chipping starts in busy service.', k: 'Rim' },
+  { t: 'Body strength', d: 'Our hotelware porcelain uses a dense, high-alumina body for strength and durability. Pieces are impact-tested on the rim to check how they hold up to repeated knocks.', k: 'Body' },
+  { t: 'Stackability', d: 'Most plates, bowls and cups are designed to nest neatly, so they take less shelf space and are quicker to carry and store.', k: 'Storage' },
+  { t: 'Whiteness & translucency', d: 'Fired porcelain has a clean, bright white with a soft translucency at thin sections, which makes food colours stand out.', k: 'Look' },
+  { t: 'Glaze hardness', d: 'A hard, fully vitrified glaze resists cutlery marks and staining, and keeps its shine through commercial dishwashing.', k: 'Glaze' },
+  { t: 'Thermal shock', d: 'Pieces are made to handle the move from hot pass to cool table, and from dishwasher to service, in everyday use.', k: 'Heat' },
+];
+const care = [
+  { t: 'Dishwasher', v: 'Plain and colour-glazed pieces: yes. Gold and platinum: hand-wash only.' },
+  { t: 'Microwave', v: 'Plain and colour-glazed pieces: yes. Never microwave pieces with gold or platinum.' },
+  { t: 'Oven', v: 'Selected stoneware and ramekins are oven-safe. Ask us for the item list.' },
+  { t: 'Sudden temperature change', d: true, v: 'Avoid moving pieces directly from freezer to hot oven.' },
+];
+---
+<Base title="Specifications" description="Dishhouse porcelain and stoneware specifications: chip-resistant rims, body strength, stackability, glaze and care.">
+  <PageHero crumbs={[{ label: 'Specifications' }]} label="Product specification" image={photo('specs')} alt="Stack of white porcelain plates">
+    <Fragment slot="title">Engineered for <em>a thousand services.</em></Fragment>
+    <Fragment slot="lead">What makes Dishhouse hotelware hold up in professional kitchens, and how to look after it.</Fragment>
+  </PageHero>
+
+  <section class="light band">
+    <div class="wrap">
+      <div class="specs" data-stagger>
+        {specs.map((s) => (
+          <article class="spec">
+            <span class="k">{s.k}</span>
+            <h2>{s.t}</h2>
+            <p>{s.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band rimsec">
+    <div class="wrap rgrid">
+      <div class="rim" aria-hidden="true">
+        <svg viewBox="0 0 400 220">
+          <defs>
+            <linearGradient id="gz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f2ea"/><stop offset="1" stop-color="#cfc7b8"/></linearGradient>
+          </defs>
+          <path class="draw" d="M10 150 C 120 150, 200 148, 260 120 S 340 60, 372 56 C 392 54, 392 82, 372 86 C 340 92, 300 120, 262 146 S 140 176, 10 176 Z" fill="url(#gz)" stroke="#6f8fff" stroke-width="1.5"/>
+          <circle cx="376" cy="70" r="30" fill="none" stroke="#6f8fff" stroke-dasharray="4 5"/>
+          <text x="300" y="24" fill="#9c9a94" font-size="13" font-family="Manrope Variable, sans-serif">Thickened, rolled rim</text>
+          <text x="20" y="206" fill="#9c9a94" font-size="13" font-family="Manrope Variable, sans-serif">Plate cross-section</text>
+        </svg>
+      </div>
+      <div>
+        <p class="label" data-reveal>Why the rim matters</p>
+        <h2 data-split>Strength where it <em>counts.</em></h2>
+        <p class="lead" data-reveal>Most breakage in service starts at the edge. By thickening and rolling the rim, we put extra material exactly where plates meet trays, racks and each other.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="light-2 band">
+    <div class="wrap">
+      <h2 data-split>Use &amp; <em>care.</em></h2>
+      <div class="care" data-stagger>
+        {care.map((c) => (
+          <div class="crow glass l">
+            <h3>{c.t}</h3>
+            <p>{c.v}</p>
+          </div>
+        ))}
+      </div>
+      <div class="ask" data-reveal>
+        <p class="lead">Need test reports, exact dimensions or weights for a tender?</p>
+        <a class="btn" href={wa('Hello Dishhouse, please share technical specifications and test reports.')} target="_blank" rel="noopener">Ask for technical sheets
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line-l); }
+  .spec { padding: 34px 30px 44px 0; border-bottom: 1px solid var(--line-l); display: grid; gap: 14px; align-content: start; }
+  .spec:not(:nth-child(3n + 1)) { padding-left: 30px; border-left: 1px solid var(--line-l); }
+  .spec h2 { font-size: clamp(26px, 2.4vw, 34px); }
+  .spec p { color: var(--mute); }
+  .k { font-size: 13px; font-weight: 650; color: var(--cobalt); }
+  .rimsec { background: var(--basalt-2); }
+  .rgrid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+  .rgrid h2 { margin: 18px 0 24px; }
+  .rim svg { width: 100%; height: auto; }
+  .care { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 46px; }
+  .crow { padding: 26px 28px; display: grid; gap: 8px; }
+  .crow p { color: var(--mute); }
+  .ask { margin-top: 50px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  @media (max-width: 900px) {
+    .specs { grid-template-columns: 1fr; }
+    .spec:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
+    .rgrid, .care { grid-template-columns: 1fr; }
+  }
+</style>

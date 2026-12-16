@@ -1,0 +1,21 @@
+---
+import { img, wa } from '../lib/site.js';
+const { item, showCat = false } = Astro.props;
+---
+<article class="card glass l tilt">
+  <div class="pic"><img src={img(item.code)} alt={`${item.name}, ${item.size}`} loading="lazy" width="900" height="900" /></div>
+  <div class="meta">
+    <p class="code">{item.code}{showCat && item.categoryName ? ` · ${item.categoryName}` : ''}</p>
+    <h3 class="name">{item.name}</h3>
+    <p class="size">{item.size}</p>
+    <a class="ask" href={wa(`Hello Dishhouse, I'm interested in ${item.name} (${item.code}, ${item.size}). Please share price and availability.`)} target="_blank" rel="noopener">
+      <span>Enquire on WhatsApp</span>
+      <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </a>
+  </div>
+  <span class="glare"></span>
+</article>
+<style>
+  .glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.55), transparent 45%); opacity: 0; transition: opacity 0.4s; mix-blend-mode: soft-light; }
+  .card:hover .glare { opacity: 1; }
+</style>
